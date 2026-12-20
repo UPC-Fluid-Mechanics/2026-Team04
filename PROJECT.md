@@ -108,6 +108,709 @@ Max. Flow Rate: 17230 m³/h
 
 # 3. DESIGN
 
+For the design part of this project, we will work through the design modules seen in class and define the variables needed to develop our axial fan. D1 provides preliminary estimates for the fan operating point. These estimates will be refined as we develop the mean-line, radial-equilibrium, and blade designs.
+
+## D1 — Preliminary estimates
+
+For a first calculation, we treat the maximum airflow and maximum rotational speed as one provisional design point. We still need to confirm whether they are intended to occur together.
+
+### Project specifications
+
+- Fan diameter: $D = 0.630\ \text{m}$
+- Rotational speed: $N = 1400\ \text{rpm}$
+- Angular speed: $\omega = 146.6\ \text{rad/s}$
+- Airflow rate: $Q = 17{,}000\ \text{m}^3/\text{h} = 4.722\ \text{m}^3/\text{s}$
+- Electrical power input: $P_e = 1700\ \text{W}$
+- Air density: $\rho = 1.2\ \text{kg}/\text{m}^3$ (assumed)
+
+### Efficiency reference and preliminary pressure rise
+
+The closest comparable fan in Release 0 is the Soler & Palau HCFB/4-630/H. At its best-efficiency point, the manufacturer lists a flow rate of $11{,}483\ \text{m}^3/\text{h}$, a static pressure rise of $175\ \text{Pa}$, absorbed power of $1573\ \text{W}$, rotational speed of $1345\ \text{rpm}$, and a static efficiency of $35.5\%$. The manufacturer lists its maximum flow rate of $17{,}230\ \text{m}^3/\text{h}$ separately; these are different operating points.
+
+For a preliminary estimate, we assume our fan has the same overall static efficiency as this comparable fan:
+
+$$
+\eta_{\mathrm{static}} = 0.355
+$$
+
+The 1700 W value is treated as electrical input. We use the overall static efficiency to account for the conversion of electrical input into useful static air power. We do not apply another assumed motor efficiency on top of it, because that would risk counting motor losses twice.
+
+The estimated useful static air power is:
+
+$$
+P_{\mathrm{static,air}}
+= \eta_{\mathrm{static}} P_e
+= 0.355(1700)
+= 603.5\ \text{W}
+$$
+
+Since static air power is $Q\Delta p_s$, the estimated static pressure rise is:
+
+$$
+\Delta p_s
+= \frac{P_{\mathrm{static,air}}}{Q}
+= \frac{603.5}{4.722}
+\approx 127.8\ \text{Pa}
+$$
+
+This is a provisional estimate, not a measured value or a confirmed project requirement. The reference efficiency applies at its best-efficiency point, not at our proposed maximum airflow. The estimate must be updated when the team has a specified pressure target or a fan curve for the intended operating point.
+
+### Hub assumption and mean axial velocity
+
+The comparable fan's public documentation gives its impeller diameter and mounting dimensions, but not its hub diameter. We therefore use a provisional hub-to-tip ratio of $0.40$. This is a design assumption for our fan, not a measurement of the S&P model. A hub-to-tip ratio around this value is reported for low-pressure axial fans.
+
+The hub diameter is:
+
+$$
+D_h = 0.40D = 0.252\ \text{m}
+$$
+
+The hub and tip radii are:
+
+$$
+r_h = \frac{D_h}{2} = 0.126\ \text{m}
+$$
+
+$$
+r_t = \frac{D}{2} = 0.315\ \text{m}
+$$
+
+The flow area is the annular area between the hub and the fan tip:
+
+$$
+A = \frac{\pi}{4}(D^2-D_h^2)
+= \frac{\pi}{4}(0.630^2-0.252^2)
+\approx 0.2618\ \text{m}^2
+$$
+
+The mean axial velocity is therefore:
+
+$$
+c_x = \frac{Q}{A}
+= \frac{4.722}{0.2618}
+\approx 18.0\ \text{m/s}
+$$
+
+This is greater than the estimate from the full disk area because the hub reduces the area available for airflow.
+
+The D1 notebook uses the RMS mean radius for the later three-dimensional analysis:
+
+$$
+r_m = \sqrt{\frac{r_h^2+r_t^2}{2}}
+\approx 0.2399\ \text{m}
+$$
+
+The angular speed is:
+
+$$
+\omega = \frac{2\pi N}{60}
+= \frac{2\pi(1400)}{60}
+\approx 146.6\ \text{rad/s}
+$$
+
+The blade speed at the mean radius is:
+
+$$
+U_m = \omega r_m
+= 146.6(0.2399)
+\approx 35.2\ \text{m/s}
+$$
+
+For reference, the blade tip speed is:
+
+$$
+U_{\mathrm{tip}} = \omega r_t
+= 146.6(0.315)
+\approx 46.2\ \text{m/s}
+$$
+
+### Trailing-edge tangential velocity
+
+The estimated pressure rise of $127.8\ \text{Pa}$ is a static pressure rise. Euler's equation relates blade speed and swirl to the total pressure rise. Assuming no inlet swirl and equal inlet and outlet axial velocities, we account for the outlet swirl's dynamic pressure:
+
+$$
+\Delta p_0 = \rho U_m c_{\theta 2}
+$$
+
+$$
+\Delta p_s = \Delta p_0 - \frac{1}{2}\rho c_{\theta 2}^2
+$$
+
+Solving these equations using $\Delta p_s = 127.8\ \text{Pa}$ gives:
+
+$$
+c_{\theta 2}
+= U_m - \sqrt{U_m^2-\frac{2\Delta p_s}{\rho}}
+\approx 3.17\ \text{m/s}
+$$
+
+The corresponding total pressure rise is:
+
+$$
+\Delta p_0 = \rho U_m c_{\theta 2}
+\approx 133.8\ \text{Pa}
+$$
+
+These are first-order mean-flow estimates. They assume uniform axial velocity across the annulus, no inlet swirl, equal inlet and outlet axial velocities, and a hub-to-tip ratio of $0.40$.
+
+### Dimensionless coefficients
+
+The flow coefficient is:
+
+$$
+\phi = \frac{Q}{\omega D^3}
+= \frac{4.722}{146.6(0.630)^3}
+\approx 0.129
+$$
+
+The pressure coefficient, using the estimated total pressure rise, is:
+
+$$
+\psi = \frac{\Delta p_0}{\rho\omega^2D^2}
+= \frac{133.8}{1.2(146.6)^2(0.630)^2}
+\approx 0.0131
+$$
+
+The hydraulic power corresponding to the estimated total pressure rise is:
+
+$$
+P_h = Q\Delta p_0
+= 4.722(133.8)
+\approx 632\ \text{W}
+$$
+
+The hydraulic power coefficient is:
+
+$$
+\hat{P}
+= \frac{P_h}{\rho\omega^3D^5}
+= \phi\psi
+\approx 0.00168
+$$
+
+The difference between the hydraulic power and the 1700 W electrical input represents conversion losses under these assumptions.
+
+### Cordier diagram
+
+Using the specific-diameter and specific-speed definitions from D1:
+
+$$
+D_s =
+\frac{D(\Delta p_0/\rho)^{1/4}}{\sqrt{Q}}
+\approx 0.942
+$$
+
+$$
+\Omega_s =
+\frac{\omega\sqrt{Q}}{(\Delta p_0/\rho)^{3/4}}
+\approx 9.28
+$$
+
+The fan should therefore be plotted at approximately:
+
+$$
+(D_s,\Omega_s) = (0.94,\ 9.28)
+$$
+
+This point lies in the high-specific-speed, low-specific-diameter region associated with axial-flow machines, which agrees with the selected fan type. The Cordier diagram is an empirical guide to machine type and efficient operating regions; it does not validate the fan's actual performance at the proposed operating point.
+
+## D2 — Mean-line analysis and 2D cascade
+
+D2 analyzes the blade cascade at the fan's mean radius. It uses the mean axial velocity and mean blade speed from D1 to calculate the relative-flow angles, blade pitch, chord, and an initial blade-section design.
+
+The results are preliminary because they depend on the D1 pressure estimate and hub-to-tip assumption.
+
+### Inputs carried forward from D1
+
+- Fan diameter: $D = 0.630\ \text{m}$
+- Rotational speed: $N = 1400\ \text{rpm}$
+- Flow rate: $Q = 4.722\ \text{m}^3/\text{s}$
+- Air density: $\rho = 1.2\ \text{kg}/\text{m}^3$
+- Hub-to-tip ratio: $\nu = D_h/D = 0.40$ (provisional assumption)
+- Hub diameter: $D_h = 0.252\ \text{m}$
+- Mean radius: $r_m = 0.2399\ \text{m}$
+- Mean axial velocity: $c_x = 18.03\ \text{m/s}$
+- Mean blade speed: $U_m = 35.17\ \text{m/s}$
+- Estimated trailing-edge swirl: $c_{\theta 2} = 3.17\ \text{m/s}$
+
+For the blade count, we use $Z=10$, matching the 10-blade Sodeca fan listed in Release 0. This is a starting assumption; the final blade count should be selected as part of the design.
+
+### Mean-radius velocity triangles
+
+At the rotor inlet, the absolute flow is assumed to be axial, so $c_{\theta 1}=0$. The inlet relative velocity has tangential component $w_{\theta 1}=-U_m$.
+
+At the rotor outlet, the absolute tangential velocity is $c_{\theta 2}=3.17\ \text{m/s}$, so the outlet relative tangential component is $w_{\theta 2}=c_{\theta 2}-U_m$.
+
+The inlet relative-flow angle is:
+
+$$
+\beta_1
+= \tan^{-1}\left(\frac{U_m}{c_x}\right)
+= \tan^{-1}\left(\frac{35.17}{18.03}\right)
+\approx 62.85^\circ
+$$
+
+The outlet relative-flow angle is:
+
+$$
+\beta_2
+= \tan^{-1}\left(\frac{U_m-c_{\theta 2}}{c_x}\right)
+= \tan^{-1}\left(\frac{35.17-3.17}{18.03}\right)
+\approx 60.60^\circ
+$$
+
+The relative-flow turning is therefore:
+
+$$
+\epsilon = \beta_1-\beta_2
+\approx 2.26^\circ
+$$
+
+The small turning angle follows from the low provisional pressure rise estimated in D1.
+
+The mean relative-flow angle is denoted by $\beta_m$:
+
+$$
+\tan\beta_m
+= \frac{1}{2}\left(\tan\beta_1+\tan\beta_2\right)
+$$
+
+$$
+\beta_m \approx 61.77^\circ
+$$
+
+### Blade pitch
+
+The circumferential pitch at the mean radius is the distance between neighboring blades:
+
+$$
+s = \frac{2\pi r_m}{Z}
+= \frac{2\pi(0.2399)}{10}
+\approx 0.1507\ \text{m}
+$$
+
+Thus the mean-radius pitch is approximately $150.7\ \text{mm}$.
+
+### Diffusion-factor limit and minimum chord
+
+We use the D2 target diffusion factor $DF=0.5$ as an initial upper limit. The Lieblein diffusion-factor relation used in the notebook is:
+
+$$
+DF =
+\left(1-\frac{\cos\beta_1}{\cos\beta_2}\right)
++\frac{1}{2}\frac{s}{l}\cos\beta_1
+\left(\tan\beta_1-\tan\beta_2\right)
+$$
+
+Solving for the maximum pitch-to-chord ratio gives:
+
+$$
+\frac{s}{l}_{\max}\approx 10.70
+$$
+
+The corresponding minimum chord is:
+
+$$
+l_{\min} = \frac{s}{(s/l)_{\max}}
+= \frac{0.1507}{10.70}
+\approx 0.0141\ \text{m}
+= 14.1\ \text{mm}
+$$
+
+This is only the minimum chord from the $DF=0.5$ limit. At this chord, the predicted lift coefficient is approximately $C_L=1.74$, which is high for the target design. The Howell camber calculation also becomes invalid at this spacing because its denominator becomes negative. Therefore, the $14.1\ \text{mm}$ chord is not selected as the design chord.
+
+### Chord iteration for target lift coefficient
+
+The D2 notebook estimates lift coefficient using:
+
+$$
+C_{L,0} =
+2\frac{s}{l}\cos\beta_m
+\left(\tan\beta_1-\tan\beta_2\right)
+$$
+
+This first estimate assumes no drag and no head loss. Using the maximum pitch-to-chord ratio gives $C_{L,0}\approx1.78$.
+
+Including a typical drag coefficient of $C_D=0.02$:
+
+$$
+C_L = C_{L,0}-C_D\tan\beta_m
+$$
+
+At the minimum chord, this gives $C_L\approx1.74$, which is above the preferred value of about 1.0.
+
+We therefore increase the chord to reduce $s/l$. Iterating for $C_L\approx0.8$ gives:
+
+$$
+\frac{s}{l}\approx5.03
+$$
+
+$$
+l = \frac{s}{s/l}
+= \frac{0.1507}{5.03}
+\approx0.0300\ \text{m}
+=30.0\ \text{mm}
+$$
+
+The corresponding solidity is:
+
+$$
+\sigma = \frac{l}{s}
+= \frac{1}{s/l}
+\approx0.199
+$$
+
+For this chord, the lift estimate is:
+
+$$
+C_{L,0}\approx0.837
+$$
+
+$$
+C_L = C_{L,0}-0.02\tan(61.77^\circ)
+\approx0.800
+$$
+
+The diffusion factor is:
+
+$$
+DF\approx0.273
+$$
+
+This is below the target limit of 0.5. The 30 mm chord is therefore a preliminary candidate based on the chosen $C_L$ target and the D2 equations. It should be checked against the final fan pressure target, blade geometry, and manufacturing constraints.
+
+### Camber and stagger estimates
+
+For Howell's rule, the notebook uses:
+
+$$
+\delta^* = m\theta\left(\frac{s}{l}\right)^n
+$$
+
+where $n=0.5$ for a fan cascade. For a circular camber line, $a/l=0.5$, so:
+
+$$
+m = 0.23\left(\frac{2a}{l}\right)^2+\frac{\beta_2}{500}
+\approx0.351
+$$
+
+Using the notebook's relation:
+
+$$
+\theta =
+\frac{\epsilon}{1-m(s/l)^{1/2}}
+$$
+
+we obtain:
+
+$$
+\theta\approx10.64^\circ
+$$
+
+The nominal deviation is:
+
+$$
+\delta^*
+= m\theta(s/l)^{1/2}
+\approx8.38^\circ
+$$
+
+Assuming zero incidence, the inlet blade angle is $\beta'_1=\beta_1$. From the stated relationship $\epsilon=\theta-\delta^*$, the outlet blade angle is:
+
+$$
+\beta'_2=\beta'_1-\theta
+=\beta_2-\delta^*
+\approx52.21^\circ
+$$
+
+The stagger angle is:
+
+$$
+\xi = \frac{1}{2}(\beta'_1+\beta'_2)
+\approx57.53^\circ
+$$
+
+### Preliminary D2 result
+
+| Quantity | Preliminary value |
+|---|---:|
+| Blade count, $Z$ | 10 |
+| Mean-radius pitch, $s$ | 150.7 mm |
+| Inlet relative-flow angle, $\beta_1$ | 62.85° |
+| Outlet relative-flow angle, $\beta_2$ | 60.60° |
+| Flow turning, $\epsilon$ | 2.26° |
+| Selected preliminary chord, $l$ | 30.0 mm |
+| Pitch-to-chord ratio, $s/l$ | 5.03 |
+| Solidity, $l/s$ | 0.199 |
+| Lift coefficient, $C_L$ | 0.80 |
+| Diffusion factor, $DF$ | 0.273 |
+| Camber angle, $\theta$ | 10.64° |
+| Deviation angle, $\delta^*$ | 8.38° |
+| Stagger angle, $\xi$ | 57.53° |
+
+## D3 — Radial equilibrium and preliminary spanwise design
+
+D3 extends the D2 mean-radius design across the blade span, from hub to tip. It uses the radial-equilibrium equation (REE) to estimate how the axial and tangential velocity components vary with radius.
+
+### Inputs carried forward from D1 and D2
+
+- Fan diameter: $D = 0.630\ \text{m}$
+- Rotational speed: $N = 1400\ \text{rpm}$
+- Angular speed: $\omega = 146.6\ \text{rad/s}$
+- Hub-to-tip ratio: $\nu = 0.40$ (provisional)
+- Hub radius: $r_h = 0.126\ \text{m}$
+- Tip radius: $r_t = 0.315\ \text{m}$
+- Mean radius: $r_m = 0.2399\ \text{m}$
+- Flow rate: $Q = 4.722\ \text{m}^3/\text{s}$
+- Mean axial velocity: $c_x = 18.03\ \text{m/s}$
+- Mean-radius outlet swirl from D1: $c_{\theta,m} = 3.17\ \text{m/s}$
+- Estimated total pressure rise from D1: $\Delta p_0 \approx 133.8\ \text{Pa}$
+- Number of blades: $Z = 10$ (provisional, based on the Sodeca example)
+- Target lift coefficient: $C_L = 0.85$
+- Assumed drag coefficient: $C_D = 0.02$
+
+### Radial-equilibrium equation
+
+For an incompressible flow with axisymmetric mean properties, the radial momentum balance is:
+
+$$
+\frac{1}{\rho}\frac{dp}{dr}
+= \frac{c_\theta^2}{r}
+$$
+
+Combining this with the radial variation of total pressure gives the commonly used form:
+
+$$
+c_x\frac{dc_x}{dr}
++ \frac{c_\theta}{r}
+\frac{d(rc_\theta)}{dr}
+= 0
+$$
+
+This equation links the radial distributions of axial velocity $c_x(r)$ and tangential velocity $c_\theta(r)$. A swirl distribution must be selected before the corresponding velocity and blade-angle distributions can be estimated.
+
+### Inverse design: free-vortex swirl law
+
+As a first design choice, use a free-vortex distribution:
+
+$$
+c_\theta(r)r = K
+$$
+
+Therefore:
+
+$$
+c_\theta(r) = \frac{K}{r}
+$$
+
+For this distribution, $d(rc_\theta)/dr=0$. The REE then gives:
+
+$$
+\frac{dc_x}{dr}=0
+$$
+
+So the axial velocity remains constant across the span. We choose $K$ so that the swirl at the mean radius matches D1:
+
+$$
+K = c_{\theta,m}r_m
+= 3.17(0.2399)
+\approx 0.7607\ \text{m}^2/\text{s}
+$$
+
+The resulting swirl distribution is:
+
+$$
+c_\theta(r)=\frac{0.7607}{r}
+$$
+
+The Euler work per unit mass is:
+
+$$
+\Delta h_0(r)=\omega r c_\theta(r)
+$$
+
+Because $r c_\theta(r)=K$, the work is constant across the span:
+
+$$
+\Delta p_0(r)=\rho\omega K
+\approx 133.8\ \text{Pa}
+$$
+
+This matches the provisional D1 total pressure rise.
+
+The constant axial velocity is set by the required flow through the annulus:
+
+$$
+c_x =
+\frac{Q}{\pi(r_t^2-r_h^2)}
+\approx 18.03\ \text{m/s}
+$$
+
+### Spanwise blade-angle and chord estimates
+
+At each radius, the blade speed and relative-flow angles are estimated from:
+
+$$
+U(r)=\omega r
+$$
+
+$$
+\beta_1(r)
+= \tan^{-1}\left(\frac{U(r)}{c_x}\right)
+$$
+
+$$
+\beta_2(r)
+= \tan^{-1}\left(\frac{U(r)-c_\theta(r)}{c_x}\right)
+$$
+
+For each station, the pitch is:
+
+$$
+s(r)=\frac{2\pi r}{Z}
+$$
+
+Using the D2 cascade relation and $C_D=0.02$, the local chord is selected to target $C_L=0.85$. The diffusion factor is then checked against the D3 target of $DF<0.5$.
+
+| Span station | Radius $r$ (m) | $c_\theta$ (m/s) | $\beta_1$ | $\beta_2$ | Pitch $s$ (mm) | Chord $l$ (mm) | $C_L$ target | $DF$ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Hub | 0.1260 | 6.04 | 45.69° | 34.59° | 79.2 | 46.4 | 0.85 | 0.351 |
+| 25% span | 0.1733 | 4.39 | 54.62° | 49.36° | 108.9 | 37.1 | 0.85 | 0.318 |
+| Mean radius | 0.2399 | 3.17 | 62.85° | 60.60° | 150.7 | 28.3 | 0.85 | 0.285 |
+| 75% span | 0.2678 | 2.84 | 65.32° | 63.65° | 168.2 | 25.6 | 0.85 | 0.276 |
+| Tip | 0.3150 | 2.42 | 68.67° | 67.61° | 197.9 | 21.9 | 0.85 | 0.265 |
+
+The target lift coefficient and diffusion factor are met in this preliminary calculation. The chord decreases from approximately $46\ \text{mm}$ near the hub to $22\ \text{mm}$ near the tip. These values are a starting distribution for the blade design, not final manufacturing dimensions.
+
+### Direct-analysis check at the design point
+
+For the chosen free-vortex law, the REE predicts constant axial velocity. Integrating that velocity over the annular area gives:
+
+$$
+Q_{\mathrm{check}}
+= \int_{r_h}^{r_t} 2\pi r c_x\,dr
+= \pi c_x(r_t^2-r_h^2)
+\approx 4.722\ \text{m}^3/\text{s}
+$$
+
+This recovers the D1 design flow. Euler's equation also gives the same spanwise total pressure rise:
+
+$$
+\Delta p_0(r)=\rho\omega r c_\theta(r)
+=\rho\omega K
+\approx133.8\ \text{Pa}
+$$
+
+This confirms the internal consistency of the selected free-vortex law at the design point.
+
+### Preliminary off-design discussion
+
+At lower flow, the axial velocity decreases and the relative-flow angles change. At higher flow, the axial velocity increases and the relative-flow angles also change. Those changes affect blade incidence, lift, and the risk of flow separation.
+
+The current free-vortex calculation prescribes the swirl distribution; it does not model how a fixed blade changes its swirl, lift, or pressure rise when the flow rate changes. It therefore cannot reliably predict stall or reverse flow at off-design conditions.
+
+## D4 — Blade section and rotor design
+
+### Questions from the D4 notebook
+
+#### 1. Hub axial velocity limit and flow phenomenon
+
+Castegnaro identifies a root/hub axial-velocity limit to retain margin against back-flow (reverse flow) at the hub. The intended engineering constraint is that the local exit axial velocity should not fall below about 40% of the reference axial velocity:
+
+$$
+\frac{c_{a2,r}}{c_a} \gtrsim 0.4.
+$$
+
+The searchable text extraction of the thesis prints $\leq 0.4$ while describing this as a minimum and as protection against back-flow. Those statements conflict physically: a minimum-velocity floor is a lower bound. We therefore interpret the intended limit as approximately $\geq 0.4$ and flag the printed inequality for confirmation against the original thesis page. This is a design constraint for the hub region, where excessive deceleration can cause the axial component to approach zero and reverse. 
+
+#### 2. Why diffusion factor varies from hub to tip
+
+A single diffusion factor would impose the same blade-row loading everywhere, even though relative velocity, turning, Reynolds number, and three-dimensional loss mechanisms vary with radius. Castegnaro recommends a spanwise distribution, with a higher value near the root (about $0.55$–$0.60$) and a lower value at the tip (about $0.40$–$0.45$). Lower tip loading limits the additional losses associated with tip clearance, leakage vortices, and strong local diffusion, reducing the risk of separation and preserving efficiency. The exact distribution is tuned with the velocity triangles, solidity, and target lift distribution; it is not a universal fixed law.
+
+The D3 table in this document gives $DF=0.351$ at the hub and $DF=0.265$ at the tip. Both values are below Castegnaro's cited ranges. Review the D3 loading and chord design before the final rotor design is frozen; the D4 airfoil analysis below uses the D3 radii, chords, and velocity triangles as provided.
+
+#### 3. NACA 65(1)-212 reference incidence and coefficients
+
+The notebook does not specify a Reynolds number for the AirfoilTools lookup, so use $Re=500{,}000$ as an explicit reference and identify the angle with maximum $C_L/C_D$. A graph-level estimate is:
+
+$$
+\alpha_{d,65(1)-212} \approx 1.8^\circ,\qquad
+C_L \approx 0.40,\qquad
+C_D \approx 0.0064,\qquad
+\frac{C_L}{C_D} \approx 63.
+$$
+
+These are approximate 2D polar values at the best-efficiency incidence; results depend on Reynolds number and transition setting. The $Re=500{,}000$ estimate is cross-checked against a published smooth-airfoil curve fit and should be treated as a graph-level estimate, not exact data. The D4 station Reynolds numbers are approximately $70{,}000$–$73{,}000$, substantially below the reference value. These figures answer the notebook's airfoil-comparison question; the D4 stagger results below come from NeuralFoil at the listed station Reynolds numbers.
+
+### Purpose
+
+D4 uses the standard NACA 65-410 profile, evaluates its aerodynamic performance with NeuralFoil at each D3 station Reynolds number, and determines the stagger required for CAD.
+
+### Inputs and calculation procedure
+
+- Rotor diameter: $D=0.630\ \text{m}$; hub-to-tip radius: $0.126$–$0.315\ \text{m}$.
+- Blade count: $Z=10$, carried over from the D3 design.
+- Airfoil: standard NACA 65-410, using the normalized coordinates in `D4_CAD_sections/NACA65-410_normalized_coordinates.csv`.
+- D3 target lift coefficient: $C_L=0.85$ at all five stations. Chord, radius, and velocity-triangle inputs are taken from the D3 table above.
+- Mean relative speed is calculated as $W_m=\sqrt{c_x^2+(U-c_\theta/2)^2}$ and local Reynolds number as $Re=\rho W_m c/\mu$.
+- NeuralFoil uses `model_size="large"` and sweeps incidence from $-5^\circ$ to $15^\circ$ in $1^\circ$ steps. Design incidence is interpolated at $C_L=0.85$; $C_D$ and $C_L/C_D$ are interpolated at that incidence.
+- Stagger is defined as $\xi=\beta_m-\alpha_d$, where $\beta_m$ is the D3 mean relative-flow angle and $\alpha_d$ is the incidence required to reach the D3 lift target.
+
+### Method
+
+The airfoil geometry is fixed to the standard NACA 65-410 coordinates; D4 does not generate a new camber line. The NACA 65-410 has a nominal design lift coefficient of $0.40$, while the D3 blade design requires $C_L=0.85$. The polar analysis therefore finds the incidence at which the fixed profile reaches the higher D3 target. This operating condition is above the profile's nominal design lift and should be checked for margin to stall in CFD or testing. Reynolds number and design incidence vary slightly along the span. Stagger is calculated from $\xi=\beta_m-\alpha_d$.
+
+### NeuralFoil and stagger results
+
+| Station | Radius (m) | Chord (mm) | $Re$ | $W_m$ (m/s) | $\beta_m$ (deg) | $\alpha_d$ (deg) | $C_L$ | $C_D$ | $C_L/C_D$ | Stagger $\xi$ (deg) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Hub | 0.1260 | 46.4 | 73,046 | 23.745 | 40.5964 | 6.0535 | 0.850 | 0.0253 | 33.65 | 34.5429 |
+| 25% span | 0.1733 | 37.1 | 72,292 | 29.391 | 52.1601 | 6.0592 | 0.850 | 0.0254 | 33.51 | 46.1009 |
+| Mean radius | 0.2399 | 28.3 | 71,519 | 38.118 | 61.7705 | 6.0651 | 0.850 | 0.0255 | 33.36 | 55.7054 |
+| 75% span | 0.2678 | 25.6 | 71,141 | 41.916 | 64.5228 | 6.0680 | 0.850 | 0.0255 | 33.29 | 58.4548 |
+| Tip | 0.3150 | 21.9 | 70,345 | 48.449 | 68.1520 | 6.0743 | 0.850 | 0.0257 | 33.14 | 62.0778 |
+
+At the mean radius, the stagger is:
+
+$$
+\xi = \beta_m - \alpha_d = 61.7705^\circ - 6.0651^\circ = 55.7054^\circ.
+$$
+
+The stagger increases toward the tip because the D3 mean relative-flow angle increases substantially with radius, while the NeuralFoil incidence is nearly constant across the span.
+
+For CAD, use the standard normalized NACA 65-410 profile scaled to each D3 chord. The scaled coordinate files are `NACA65-410_R1_hub_46.4mm.csv`, `NACA65-410_R1_25pct_span_37.1mm.csv`, `NACA65-410_R1_mean_radius_28.3mm.csv`, `NACA65-410_R1_75pct_span_25.6mm.csv`, and `NACA65-410_R1_tip_21.9mm.csv`. Place the sections at their listed radii and rotate each by its stagger angle using a consistent quarter-chord stacking line and rotation sign. Loft the sections and circular-pattern the blade ten times at $36^\circ$ spacing.
+
+## Overall assumptions and limitations
+
+### Operating point and performance estimates
+
+- The maximum airflow rate, maximum rotational speed, and estimated electrical power are provisionally treated as one operating point. Their coincidence has not been confirmed.
+- The electrical input power is $P_e=1700\ \text{W}$. The overall static efficiency of $35.5\%$ is transferred from the comparable Soler & Palau fan at its best-efficiency point and applied once to the electrical input; no additional motor efficiency is applied.
+- The estimated static pressure rise is $\Delta p_s\approx127.8\ \text{Pa}$, and the estimated total pressure rise is $\Delta p_0\approx133.8\ \text{Pa}$. These are provisional estimates, not confirmed system requirements.
+- The comparable fan's best-efficiency point differs from its maximum-flow point. Applying that efficiency at the proposed project duty is an approximation.
+
+### Geometry and flow model
+
+- The hub-to-tip ratio is assumed to be $\nu=0.40$, giving $D_h=0.252\ \text{m}$, $r_h=0.126\ \text{m}$, and $r_t=0.315\ \text{m}$. The reference fan's hub diameter is not published; this is a project assumption.
+- Air density is taken as $\rho=1.2\ \text{kg}/\text{m}^3$.
+- Inlet flow is axial with zero inlet swirl. Axial velocity is assumed uniform across the annulus, and inlet and outlet axial velocities are treated as equal for the D1 Euler estimate.
+- The D3 analysis assumes incompressible, axisymmetric flow. The selected free-vortex law gives constant ideal work and, for the adopted radial-equilibrium model, constant axial velocity across the span.
+
+### Cascade and blade-design inputs
+
+- The blade count is provisionally $Z=10$, based on the Sodeca example in Release 0.
+- The cascade calculations use $C_D=0.02$. D2 uses $C_L\approx0.80$ for its preliminary mean-radius chord; D3 uses $C_L=0.85$ for the spanwise chord estimates. The D3 spanwise design supersedes the D2 single-radius chord for preliminary blade geometry.
+- The D2 design uses a preliminary diffusion-factor limit of $DF<0.5$. The D3 values meet that limit, but the D4 question cites a recommended spanwise range that the D3 values do not meet.
+- The D2 chord, camber, and stagger are preliminary. The D3 spanwise chord and angles also require confirmation against the final pressure target, off-design behavior, and manufacturing constraints.
+- The D2 notebook's written deviation-angle derivation and sample-code sign for $\beta'_2$ differ. The reported D2 stagger follows the written derivation; confirm the sign convention before using it in CAD.
+
+### D4 airfoil analysis
+
+- D4 uses the standard fixed NACA 65-410 coordinates. Its nominal design lift coefficient is $0.40$, while the D3 blade design target is $C_L=0.85$; therefore the analyzed operating incidence is above the profile's nominal design condition.
+- Local Reynolds numbers use $\rho=1.2\ \text{kg}/\text{m}^3$, $\mu=1.81\times10^{-5}\ \text{Pa}\,\text{s}$ (air near $20^\circ\text{C}$), and the D3 chord and mean relative speed. NeuralFoil uses the large model and an incidence sweep from $-5^\circ$ to $15^\circ$ in $1^\circ$ steps; the design incidence is interpolated at $C_L=0.85$.
+- Stagger is calculated as $\xi=\beta_m-\alpha_d$ using the D3 mean flow angle and the fixed profile's calculated design incidence.
+- The D4 NeuralFoil results are two-dimensional surrogate-model estimates. They do not include full three-dimensional blade effects, tip clearance, blade-surface boundary layers, installation effects, or experimental validation.
+- The NACA 65(1)-212 comparison uses a reference polar at $Re=500{,}000$ because the notebook does not specify Reynolds number. It is an approximate comparison; the NACA 65-410 D4 stations operate at approximately $70{,}000$–$73{,}000$.
 # 4. CFD
 
 The CFD part of the project will consist in two main parts, the first where a 2D cascade simulation of the chosen airfoil will be run, and a second where a full simulation of the axial fan will take place.
