@@ -905,7 +905,7 @@ The background box coincides with the computational domain of Section 1.4, with 
 | $y$ (m) | −0.07535 | 0.07535 |
 | $z$ (m) | 0 | 0.0283 |
 
-The discretization is 79 × 27 × 1, giving a base cell of approximately 5.6 mm in every direction. The thickness in the $z$ direction, $b = 5.6$ mm, is one base cell, and it is the same value used to compute the volumetric flow rate $Q = c_x\, b\, s$ in the post-processing. The material point is placed in the fluid region, upstream of the airfoil and inside the background box.
+The discretization is 79 × 27 × 1, giving a base cell of approximately 5.6 mm in every direction. The thickness in the $z$ direction, $b = 28.3$ mm, is one base cell, and it is the same value used to compute the volumetric flow rate $Q = c_x\, b\, s$ in the post-processing. The material point is placed in the fluid region, upstream of the airfoil and inside the background box.
 
 The lateral boundaries are exactly at $y=\pm s/2$, so that the meshes of both periodic patches match.
 
@@ -1001,13 +1001,13 @@ The angle $\beta_1$ is measured from the axial direction, so with the stagger an
 
 ### 3.3 Turbulence at the inlet
 
-The turbulence model is [$k$-$\omega$ SST]. Its inlet values are defined by the turbulence intensity and the viscosity ratio:
+The turbulence model is $k$-$\omega$ SST. Its inlet values are defined by the turbulence intensity and the viscosity ratio:
 
 | Quantity | Value |
 | :--- | :--- |
-| Turbulence intensity $Tu$ | [2] % |
+| Turbulence intensity $Tu$ | 2 % |
 | Turbulent kinetic energy $k = \tfrac32 (Tu\,\|\mathbf{W}_1\|)^2$ | ≈ 0.94 m²/s² |
-| Viscosity ratio $\nu_t/\nu$ | [10] |
+| Viscosity ratio $\nu_t/\nu$ | 10 |
 | Specific dissipation rate $\omega = k/\nu_t$ | ≈ 6.2·10³ s⁻¹ |
 
 These values are assumed, since the real inlet turbulence of the fan is not known. At the Reynolds number of this case ($Re_c\approx7.5\cdot10^{4}$) the boundary layer may be partly laminar, so the inlet turbulence can influence the result.
@@ -1060,13 +1060,13 @@ The initial conditions are the inlet values for velocity, $k$ and $\omega$, and 
 
 ### 4.1 Simulation set-up
 
-The simulation was run at the design point of the mean line analysis ($\mathbf{W}_1=(18.03,\,35.17,\,0)$ m/s, $p_{out}=0$ Pa) with the mesh of Section 2 and the boundary conditions of Section 3. The airfoil used is the NACA 56-410, with chord $c = 28.3$ mm and stagger angle $\xi=57.5^\circ$. The depth of the domain is $b = 28.3$ mm, so the volumetric flow rate through one blade passage is $Q = c_x\,b\,s = 0.0768$ m³/s.
+The simulation was run at the design point of the mean line analysis ($\mathbf{W}_1=(18.03,\,35.17,\,0)$ m/s, $p_{out}=0$ Pa) with the mesh of Section 2 and the boundary conditions of Section 3. The airfoil used is the NACA 65-410, with chord $c = 28.3$ mm and stagger angle $\xi=57.5^\circ$. The depth of the domain is $b = 28.3$ mm, so the volumetric flow rate through one blade passage is $Q = c_x\,b\,s = 0.0768$ m³/s.
 
 ![Simultaion results](cfd_data/2D_cascade_sim_results.png)
 
 ### 4.2 Outlet flow angle
 
-The outlet relative flow angle $\beta_2$ was obtained from the velocity profiles along a line located at [$0.3c\approx 8.5$ mm] downstream of the trailing edge, covering the whole pitch. The mass-weighted averages are
+The outlet relative flow angle $\beta_2$ was obtained from the velocity profiles along a line located at $0.3c\approx 8.5$ mm downstream of the trailing edge, covering the whole pitch. The mass-weighted averages are
 
 $$
 \overline{W_{2x}}=\frac{\int W_{2x}^2\,dy}{\int W_{2x}\,dy},\qquad
