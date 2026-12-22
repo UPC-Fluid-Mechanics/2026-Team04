@@ -1803,6 +1803,11 @@ flowchart LR
 
 ---
 
+## Use of AI
+Generative AI was used as a support tool in the preparation of this report, mainly to help structure and draft the text and to generate images and graphics.
+
+---
+
 ## Bibliography
 
 1. UNE-EN ISO 5801:2019, *Ventiladores. Ensayos aerodinámicos con circuitos normalizados* (Spanish adoption of ISO 5801:2017, *Fans — Performance testing using standardized airways*, 3rd ed., Geneva, 2017; Amendment 1:2025 also exists).
