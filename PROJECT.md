@@ -711,9 +711,7 @@ The current free-vortex calculation prescribes the swirl distribution; it does n
 
 ## D4 — Blade section and rotor design
 
-### Questions from the D4 notebook
-
-#### 1. Hub axial velocity limit and flow phenomenon
+### 1. Hub axial velocity limit and flow phenomenon
 
 Castegnaro identifies a root/hub axial-velocity limit to retain margin against back-flow (reverse flow) at the hub. The intended engineering constraint is that the local exit axial velocity should not fall below about 40% of the reference axial velocity:
 
@@ -723,13 +721,13 @@ $$
 
 The searchable text extraction of the thesis prints $\leq 0.4$ while describing this as a minimum and as protection against back-flow. Those statements conflict physically: a minimum-velocity floor is a lower bound. We therefore interpret the intended limit as approximately $\geq 0.4$ and flag the printed inequality for confirmation against the original thesis page. This is a design constraint for the hub region, where excessive deceleration can cause the axial component to approach zero and reverse. 
 
-#### 2. Why diffusion factor varies from hub to tip
+### 2. Why diffusion factor varies from hub to tip
 
 A single diffusion factor would impose the same blade-row loading everywhere, even though relative velocity, turning, Reynolds number, and three-dimensional loss mechanisms vary with radius. Castegnaro recommends a spanwise distribution, with a higher value near the root (about $0.55$–$0.60$) and a lower value at the tip (about $0.40$–$0.45$). Lower tip loading limits the additional losses associated with tip clearance, leakage vortices, and strong local diffusion, reducing the risk of separation and preserving efficiency. The exact distribution is tuned with the velocity triangles, solidity, and target lift distribution; it is not a universal fixed law.
 
 The D3 table in this document gives $DF=0.351$ at the hub and $DF=0.265$ at the tip. Both values are below Castegnaro's cited ranges. Review the D3 loading and chord design before the final rotor design is frozen; the D4 airfoil analysis below uses the D3 radii, chords, and velocity triangles as provided.
 
-#### 3. NACA 65(1)-212 reference incidence and coefficients
+### 3. NACA 65(1)-212 reference incidence and coefficients
 
 The notebook does not specify a Reynolds number for the AirfoilTools lookup, so use $Re=500{,}000$ as an explicit reference and identify the angle with maximum $C_L/C_D$. A graph-level estimate is:
 
@@ -884,7 +882,7 @@ The solidity of this fan is low, so the chord is much smaller than the pitch ($s
 
 ### 2.1 Strategy and mesh type
 
-The mesh follows the strategy used in the airfoil cascade case of the course (C3), adapted to the dimensions of this fan. A hex-dominant parametric mesh is generated in SimScale from a structured background mesh, which is then refined by levels (each level halves the cell size) in three regions: the area around the airfoil and the wake, the airfoil surface, and the boundary layer. All sizes are scaled with the chord, so the resolution relative to the airfoil is the same as in the reference case.
+A hex-dominant parametric mesh is generated in SimScale from a structured background mesh, which is then refined by levels (each level halves the cell size) in three regions: the area around the airfoil and the wake, the airfoil surface, and the boundary layer. All sizes are scaled with the chord, so the resolution relative to the airfoil is the same as in the reference case.
 
 The Reynolds number based on the chord and the relative inlet velocity is
 
@@ -894,7 +892,7 @@ Re_c = \frac{W_1\, c}{\nu}
 \approx 7.5\cdot10^{4}
 $$
 
-which is low. The boundary layer is therefore fully resolved down to the wall ($y^+\approx 1$) instead of using wall functions, so the mesh is also valid for low-Reynolds turbulence models.
+which is low. The boundary layer is therefore fully resolved down to the wall ($y^+\lesssim 5$) instead of using wall functions, so the mesh is also valid for low-Reynolds turbulence models.
 
 ### 2.2 Background mesh
 
@@ -919,7 +917,7 @@ The lateral boundaries are exactly at $y=\pm s/2$, so that the meshes of both pe
 
 The refinement box extends from about one chord upstream of the leading edge to about five chords downstream of the trailing edge. In the tangential direction it covers the whole pitch, because the wake leaves the blade at about 60° from the axial direction and crosses the periodic boundaries after a short distance. The plane where the outlet flow angle $\beta_2$ is measured (about $0.3c$ downstream of the trailing edge) is inside this box.
 
-#### 2.4 Boundary layer mesh
+### 2.4 Boundary layer mesh
 
 The first cell height is estimated from a flat-plate skin friction correlation at $Re_c$:
 
@@ -1184,7 +1182,7 @@ The rotating zone turns at $N=1400$ rpm ($\omega = 146.6$ rad/s), which correspo
 | Plenum | $R=950$ mm, $x\in[-800,-300]$ mm |
 | Duct | $R=317$ mm, $x\in[-300,\,1260]$ mm |
 | Hub | Cylinder with spherical inlet and outlet |
-| Rotating zone | $R=317$ mm, $x\in[-60,\,80]$ mm, 1400 rpm |
+| Rotating zone | $R=315$ mm, $x\in[-60,\,80]$ mm, 1400 rpm |
 | Inlet / outlet faces | $x=-800$ mm ($R=950$ mm) / $x=1260$ mm ($R=317$ mm) |
 
 ![Fan cad design](cfd_data/fan_cad_design.png)
@@ -1210,7 +1208,7 @@ The mesh is built with the following criteria:
 
 The resulting mesh has about 758,000 cells.
 
-### 2.3 Wall treatment and target \(y^+\)
+### 2.3 Wall treatment and target $y^+$
 
 The flow around the blades has a low Reynolds number, $Re_c \approx 7 \cdot 10^4$, so the boundary layer is only about 1 mm thick. A mesh that resolves it down to the wall ($y^+ < 5$) would need prismatic layers with a first cell of a few tens of microns on the ten blades, and this would increase the number of cells considerably and, with it, the time of each simulation. With a performance curve of at least six operating points and a limited time, this was not affordable.
 
@@ -1277,7 +1275,7 @@ The inlet values of $k$ and $\omega$ are defined by the turbulence intensity and
 | Shroud and duct | No-slip wall, stationary in the absolute frame, wall functions |
 | Plenum walls | No-slip wall, stationary |
 
-The shroud crosses the rotating zone, so it must be defined as a non-rotating wall in the absolute frame. Otherwise the code would treat it as a wall moving with the blades, and the tip clearance would be modelled as a rotating casing. The sense of rotation is [$+x$ / $-x$ rule: positive rotation about the $x$ axis], chosen so that the blades push the air towards the outlet. This is checked with the first run: at $p_2=0$ Pa the simulation must give $Q>0$ and $\Delta p_0>0$.
+The shroud crosses the rotating zone, so it must be defined as a non-rotating wall in the absolute frame. Otherwise the code would treat it as a wall moving with the blades, and the tip clearance would be modelled as a rotating casing. This is checked with the first run: at $p_2=0$ Pa the simulation must give $Q>0$ and $\Delta p_0>0$.
 
 ### 3.5 Initial conditions, numerics and monitors
 
@@ -1335,7 +1333,7 @@ The mesh is generated once and reused in all the runs, so that the only differen
 | Outlet | Duct face, $x=1260$ mm | Static pressure outlet | $p_2=0$–200 Pa (sweep) |
 | Blades and hub in the zone | Rotating zone | No-slip, rotating | $N=1400$ rpm, wall functions |
 | Shroud and duct | Fixed walls | No-slip, stationary (absolute frame) | Wall functions |
-| Rotating zone | $R=327$ mm, $x\in[-60,\,80]$ mm | MRF | 1400 rpm around the $x$ axis |
+| Rotating zone | $R=315$ mm, $x\in[-60,\,80]$ mm | MRF | 1400 rpm around the $x$ axis |
 
 ## 4. Simulation results
 
