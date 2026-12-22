@@ -1445,7 +1445,8 @@ The 3D simulation gives a complete performance curve of the fan at 1400 rpm, wit
 
 For wall-mounted axial fans ISO 5801 [1] (technically harmonised with ANSI/AMCA 210 [5]) prescribes **installation category A**, free inlet and free outlet. With category A the standard requires an inlet or an outlet test chamber (§6.2). A **multi-nozzle outlet chamber** is adopted: the fan sits on one wall, the chamber static pressure is the fan outlet static pressure, and a nozzle plate meters the flow. This is configuration **A-01** of ISO 5801 Table 6 (stated as such in the test report, §6.11).
 
-![Figure 1.E](<images/Figure 1 - Fan Installation Categories.png>)
+![Figure 1.E](<images/Fan Installation Categories.jpeg>)
+
 _Figure 1:_ Standardized fan installation categories defined in ISO 5801.
 
 ### 5.1.1 Fan under test
@@ -1479,7 +1480,16 @@ The Design and CFD modules use the *static pressure rise across the blade row*; 
 The design flow is therefore a **free-delivery point** ($p_{fs} \approx 0$). The curve is acquired in one direction, from free delivery to shut-off, with 10–12 points (ISO 5801 §12.1, §15): all five nozzles open at free delivery; higher point density around $Q_0 = 17\,000\text{ m}^3/\text{h}$ ($80 - 120\%$) to validate the CFD point; tighter spacing and $\ge 90\text{ s}$ averaging in the transition and stall region ($50 - 80\%\,Q_0$); nozzles progressively sealed towards shut-off.
 
 
-**Coverage of the project fan (3D CFD, Section 4.2).** The 3D simulation of the project fan at $1400\text{ rpm}$ gives a curve from $Q = 0$ (shut-off, $p_2 = 200\text{ Pa}$) to $2.79\text{ m}^3/\text{s}$ (free delivery), with its best-efficiency point at $2.04\text{ m}^3/\text{s}$ and $\Delta p_0 = 92\text{ Pa}$. The bench covers that range without modification: nozzle combinations from $0.16\text{ m}^3/\text{s}$ with $100 \le \Delta p_{\text{noz}} \le 650\text{ Pa}$, auxiliary-fan pressure up to $650\text{ Pa}$ and a transducer range of $0-250\text{ Pa}$ for $p_4$. The measured curve can therefore be compared point by point with the CFD, using the total fan pressure $p_f$ as the common quantity (the CFD $\Delta p_0$ also contains the swirl and the wake at the outlet). The uncertainty at these points is estimated in 5.7.3.
+**Coverage of the project fan.** The 3D CFD of Section 4.2 gives the curve of the project fan at $1400\text{ rpm}$, with its best-efficiency point at $2.04\text{ m}^3/\text{s}$ ($\Delta p_0 = 92\text{ Pa}$). The bench covers the whole curve without modification:
+
+| Quantity | CFD curve | Bench capability | Covered |
+|---|---|---|:---:|
+| Flow rate | $0 - 2.79\text{ m}^3/\text{s}$ (shut-off to free delivery) | $0.16 - 5.6\text{ m}^3/\text{s}$ with nozzles ($100 \le \Delta p_{\text{noz}} \le 650\text{ Pa}$); below, by throttling | ✓ |
+| Static pressure $p_{fs}$ | $0 - 200\text{ Pa}$ | auxiliary fan up to $650\text{ Pa}$; $p_4$ transducer $0-250\text{ Pa}$ | ✓ |
+| Power | $0.85 - 1.05\text{ kW}$ (mechanical) | wattmeter range $6\text{ kW}$ | ✓ |
+
+Experiment and CFD are compared on the **total fan pressure** $p_f$, the common quantity (the CFD $\Delta p_0$ also includes the swirl and the wake at the outlet). The uncertainty at the CFD points is estimated in 5.7.3.
+
 ---
 
 ## 5.2 Relevant variables and equations
@@ -1520,6 +1530,7 @@ flowchart LR
 ```
 
 ![Figure 2.E - Test_Layout](images/E05_3_Test_Bench_Layout.jpeg)
+
 _Figure 2:_ Test bench layout.
 
 ### 5.3.1 Zones, dimensions and ISO 5801 basis
@@ -1542,6 +1553,8 @@ _Figure 2:_ Test bench layout.
 
 ![Nozzle plate](images/E5_nozzle_plate.jpeg)
 
+_Figure 3:_ Nozzle plate sketch.
+
 * **Nozzle use.** Sealing nozzles with airtight plugs keeps $100\text{ Pa} \le \Delta p_{\text{noz}} \le 650\text{ Pa}$ and $Re_d > 1.2\times 10^4$ (the lower limit reduces the uncertainty, the upper one is set by the auxiliary fan). At $Q_{\text{des}}$ all nozzles are open: throat velocity $27.3\text{ m/s}$, $\Delta p_{\text{noz}} = 456\text{ Pa}$. They may be used uncalibrated for $\Delta p < 10\text{ kPa}$ (A.4).
 * **Auxiliary fan.** Near free delivery chamber 1 is at about ambient pressure, so chamber 2 sits at about $-510\text{ Pa}$; with about $100\text{ Pa}$ for straightener, duct and exhaust, the auxiliary fan must deliver $5.0\text{ m}^3/\text{s}$ at $650\text{ Pa}$ ($3.3\text{ kW}$ air power, $7.5\text{ kW}$ motor with VFD). Without it, free delivery is unreachable. It must not surge during the test.
 * **Taps.** Four taps at the centres of the four sides of each rectangular section, bore $1.5-5\text{ mm}$, burr-free, equal tube lengths (§12.8.6–12.8.8).
@@ -1552,12 +1565,13 @@ _Figure 2:_ Test bench layout.
 
 ```mermaid
 flowchart TB
-  subgraph SENS["Sensors"]
-    direction LR
-    S1["PTB110<br/>pa"] ~~~ S2["HMP110<br/>Ta, h"] ~~~ S3["Setra 264 (DP1)<br/>p4 = p_fs"] ~~~ S4["Setra 264 (DP2)<br/>dp_noz"] ~~~ S5["Fluke 930<br/>N"] ~~~ S6["WT333E<br/>Pe"]
-  end
-  SENS --> D["DAQ: 24-bit, simultaneous, fs >= 1 kHz,<br/>25 Hz low-pass on pressures, mean over >= 60 s"]
-  D --> R["Python reduction (notebook E04, reduce()):<br/>Eqs. 1-14, conversion to N0 and rho0 (Eqs. 15-18)"]
+  S1["PTB110<br/>pa"] --> D
+  S2["HMP110<br/>Ta, h"] --> D
+  S3["Setra 264 (DP1)<br/>p4 = p_fs"] --> D
+  S4["Setra 264 (DP2)<br/>dp_noz"] --> D
+  S5["Fluke 930<br/>N"] --> D
+  S6["WT333E<br/>Pe"] --> D
+  D["DAQ: 24-bit, simultaneous, fs >= 1 kHz,<br/>25 Hz low-pass on pressures, mean over >= 60 s"] --> R["Python reduction (notebook E04, reduce()):<br/>Eqs. 1-14, conversion to N0 and rho0 (Eqs. 15-18)"]
   R --> U["Results with U (k = 2), Eq. 19"]
 ```
 
@@ -1694,7 +1708,8 @@ In the Python package `uncertainties` (as in E2) this is automatic: every measur
 **Which device dominates** (`error_components`, share of the variance): the nozzle coefficient $C$ gives $96\,\%$ of the error of $Q$, $82\,\%$ of $p_f$ and $89\,\%$ of $\eta_e$; the outlet area $A_2$ gives a further $14\,\%$ of $p_f$. The instruments (Setra, Fluke, Yokogawa, Vaisala) together contribute less than $3\,\%$ of the error of $p_f$ and about $3\,\%$ of that of $\eta_e$.
 
 ![Expected fan curve with uncertainty](images/E5_uncertainty_curve.png)
-_Figure 3:_ The same estimate repeated along the scaled catalogue curve (26 flow rates). Left: $p_f$ with its uncertainty band and $p_{fs}$ with error bars. Right: relative uncertainty against the ISO 5801 Table 13 limits (dashed). The $1.4\,\%$ limit on $p_f$ holds up to about $14\,600\text{ m}^3/\text{h}$ and the $2.5\,\%$ limit on $P_u$ up to about $14\,300\text{ m}^3/\text{h}$; $U(Q)$ stays at $1.2\,\%$ along the whole curve.
+
+_Figure 4:_ The same estimate repeated along the scaled catalogue curve (26 flow rates). Left: $p_f$ with its uncertainty band and $p_{fs}$ with error bars. Right: relative uncertainty against the ISO 5801 Table 13 limits (dashed). The $1.4\,\%$ limit on $p_f$ holds up to about $14\,600\text{ m}^3/\text{h}$ and the $2.5\,\%$ limit on $P_u$ up to about $14\,300\text{ m}^3/\text{h}$; $U(Q)$ stays at $1.2\,\%$ along the whole curve.
 
 ### 5.7.3 The same estimate at the operating points of the 3D CFD
 
