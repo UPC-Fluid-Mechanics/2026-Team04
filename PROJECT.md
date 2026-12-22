@@ -1427,202 +1427,389 @@ The 3D simulation gives a complete performance curve of the fan at 1400 rpm, wit
 
 # 5. Experimentation - Aerodynamic Characterization Test Bench for Wall-Mounted Axial Fans (ISO 5801 / ANSI/AMCA 210)
 
-## 5.1. Theoretical Framework & Regulatory Scope
+## Chapter at a glance
 
-To experimentally characterize the aerodynamic and energetic performance of wall-mounted helicoidal (axial-flow) fans—such as the **Soler & Palau (S&P) COMPACT HCFB/HCFT Series**—testing must be conducted under standardized installation conditions. According to **ISO 5801** (*Fans — Performance testing using standardized airways*) and its technically harmonized counterpart **ANSI/AMCA Standard 210** (*Laboratory Methods of Testing Fans for Aerodynamic Performance Rating*), wall-mounted axial fans are evaluated under **Installation Category A**: **Free Inlet, Free Outlet** (no ducting attached to either the suction or discharge side).
-
-![SO 5801 Fan Category](<images/Figure 1 - Fan Installation Categories.png>)
-
-Because attaching ducts directly to the fan casing alters the inflow velocity profile and suppresses radial tip-vortex development, a **multi-nozzle chamber test bench** is required. This facility decouples the fan's aerodynamic boundary conditions from the flow-metering instrumentation while allowing precise control over the system's hydraulic resistance.
-
----
-
-## 5.2 Relevant Variables of the Axial Fan
-
-### Table 1a. Ambient conditions and fluid properties
-
-| Quantity | Symbol | Unit | How obtained / Notes |
-| :--- | :---: | :---: | :--- |
-| **Barometric pressure** | $P_a$ | $\text{Pa}$ | Measured in the test environment with an absolute barometer. |
-| **Air temperature** | $T_a$ | $\text{K}$ | Measured at the fan inlet ($t_a$ in $^\circ\text{C}$). |
-| **Air density** | $\rho$ | $\text{kg/m}^3$ | Computed from the ideal-gas equation of state: $\rho = \dfrac{P_a}{R \cdot T_a}$ **(1)**, where $R = 287.05\text{ J/(kg}\cdot\text{K)}$ is the specific gas constant of dry air. |
-| **Dynamic viscosity** | $\mu$ | $\text{Pa}\cdot\text{s}$ | Computed with the linear correlation recommended by ISO 5801 for temperatures between $-20^\circ\text{C}$ and $100^\circ\text{C}$: $\mu(t_a) = (17.1 + 0.048 \cdot t_a) \times 10^{-6}$ **(2)**, with $t_a$ in $^\circ\text{C}$. |
+| Item | Decision / result |
+| :--- | :--- |
+| **Standard and configuration** | UNE-EN ISO 5801:2019 [1], installation category A, configuration **A-01**: free inlet, outlet test chamber, multi-nozzle flow meter, auxiliary fan |
+| **Specimen** | Project fan: $D = 630\text{ mm}$, $Z = 10$, $N_0 = 1400\text{ rpm}$, $Q_{\text{des}} = 17\,000\text{ m}^3/\text{h}$ (selected commercial reference: SODECA HC-71-6T/H IE3) |
+| **Bench** | $2.4 \times 2.4\text{ m}$ chamber, 5 nozzles (31 combinations, $0.16 - 5.6\text{ m}^3/\text{s}$), auxiliary fan $5\text{ m}^3/\text{s}$ at $650\text{ Pa}$ |
+| **Measured** | $p_a$, $T_a$, $h$, chamber pressure $p_4$, nozzle $\Delta p$, speed $N$, electrical power $P_e$ (no torque) |
+| **Results** | $Q$, $p_{fs}$, $p_f$, $P_u$, $\eta_e$, $\eta_{es}$, $\varphi$, $\psi$ at $N_0$ and $\rho_0 = 1.2\text{ kg/m}^3$ |
+| **Uncertainty (OP-A near BEP, datasheet errors, $\approx 95\,\%$)** | $Q$: **1.2 %** (limit 2.0 %), $p_{fs}$: ±0.25 Pa, $\eta_e = 0.625 \pm 0.020$. $p_f$ (2.0 %) and $P_u$ (3.1 %) exceed ISO 5801 Table 13 near the BEP and meet it below about $14\,000\text{ m}^3/\text{h}$ and at the CFD best-efficiency point (5.7) |
+| **Open items** | confirm the chamber pressure tap for a fan with swirl; agree the pressure definition with Design (5.9) |
 
 ---
 
-### Table 1b. Machine operating quantities
+## 5.1. Framework and specimen
 
-| Quantity | Symbol | Unit | How obtained / Notes |
-| :--- | :---: | :---: | :--- |
-| **Volumetric flow rate** | $Q$ | $\text{m}^3/\text{s}$ | Air flow processed by the machine (determined via multi-nozzle differential pressure). |
-| **Mass flow rate** | $\dot{m}$ | $\text{kg/s}$ | Air mass flow processed by the machine: $\dot{m} = \rho \cdot Q$. |
-| **Static pressure rise** | $\Delta p_s$ | $\text{Pa}$ | Static pressure increase imparted by the fan to the fluid stream. |
-| **Total pressure rise** | $\Delta p_0$ | $\text{Pa}$ | Total pressure increase imparted by the fan to the fluid stream: $\Delta p_0 = \Delta p_s + \frac{1}{2}\rho c_2^2$ **(3)**, where $c_2$ is the mean discharge velocity. |
-| **Rotational speed** | $N$ | $\text{rpm}$ | Measured directly on the rotor shaft in the test bench. |
-| **Angular velocity** | $\omega$ | $\text{rad/s}$ | $\omega = \dfrac{2\pi N}{60}$ **(4)** |
-| **Shaft torque** | $M$ | $\text{N}\cdot\text{m}$ | Resisting mechanical torque opposed by the fan rotor. |
-| **Absorbed mechanical power** | $P_m$ | $\text{W}$ | $P_m = M \cdot \omega$ **(5)** *(Note: for motor-integrated units without a torque meter, electrical input power $P_e$ is measured instead).* |
+For wall-mounted axial fans ISO 5801 [1] (technically harmonised with ANSI/AMCA 210 [5]) prescribes **installation category A**, free inlet and free outlet. With category A the standard requires an inlet or an outlet test chamber (§6.2). A **multi-nozzle outlet chamber** is adopted: the fan sits on one wall, the chamber static pressure is the fan outlet static pressure, and a nozzle plate meters the flow. This is configuration **A-01** of ISO 5801 Table 6 (stated as such in the test report, §6.11).
+
+![Figure 1.E](<images/Figure 1 - Fan Installation Categories.png>)
+_Figure 1:_ Standardized fan installation categories defined in ISO 5801.
+
+### 5.1.1 Fan under test
+
+| Parameter | Symbol | Value |
+|---|---|---|
+| Impeller diameter | $D$ | 0.630 m |
+| Number of blades | $Z$ | 10 |
+| Reference rotational speed | $N_0$ | 1400 rpm ($\omega_0 = 146.6$ rad/s) |
+| Design flow rate | $Q_{\mathrm{des}}$ | 17 000 m³/h = 4.722 m³/s |
+| Estimated electrical input power | $P_e$ | 1700 W |
+| Reference air density | $\rho_0$ | 1.2 kg/m³ (ISO 5801 §3.2) |
+| Fan outlet area | $A_2=\pi D^2/4$ | 0.3117 m² |
+| Blade-passing frequency / tip speed | $BPF$, $U$ | 233 Hz, 46.2 m/s |
+
+### 5.1.2 Pressure definitions and operating points
+
+The Design and CFD modules use the *static pressure rise across the blade row*; the bench measures the ISO 5801 quantities between fan inlet and outlet (§3.32–3.34, §15.1.6–15.1.7). With a free inlet ($p_{\mathrm{tot},1} = p_a$) and an outlet chamber, the chamber gauge pressure **is** the fan static pressure (§8.5), so the bench measures $p_{fs}$ directly and adds the dynamic pressure from the flow rate:
+
+| Quantity | Definition | Obtained from |
+|---|---|---|
+| Fan static pressure | $p_{fs} = p_4$ | chamber gauge pressure at plane ④ |
+| Fan dynamic pressure | $p_{fd} = \tfrac{1}{2}\rho_a\,(Q/A_2)^2$ | flow rate and outlet area |
+| Fan pressure | $p_f = p_{fs} + p_{fd}$ | sum (valid for $v_{2,\mathrm{ref}} \le 65\text{ m/s}$) |
+
+| Quantity at $Q_{\mathrm{des}}$ | Design / CFD | ISO 5801 bench |
+|---|---|---|
+| total pressure rise (with swirl) | $\Delta p_0 = 133.8\text{ Pa}$ | $p_f = p_{fs} + p_{fd}$ |
+| static pressure | $\Delta p_s = 127.8\text{ Pa}$ (blade row) | $p_{fs} = 133.8 - 137.7 \approx -4\text{ Pa}$ |
+
+The design flow is therefore a **free-delivery point** ($p_{fs} \approx 0$). The curve is acquired in one direction, from free delivery to shut-off, with 10–12 points (ISO 5801 §12.1, §15): all five nozzles open at free delivery; higher point density around $Q_0 = 17\,000\text{ m}^3/\text{h}$ ($80 - 120\%$) to validate the CFD point; tighter spacing and $\ge 90\text{ s}$ averaging in the transition and stall region ($50 - 80\%\,Q_0$); nozzles progressively sealed towards shut-off.
+
+
+**Coverage of the project fan (3D CFD, Section 4.2).** The 3D simulation of the project fan at $1400\text{ rpm}$ gives a curve from $Q = 0$ (shut-off, $p_2 = 200\text{ Pa}$) to $2.79\text{ m}^3/\text{s}$ (free delivery), with its best-efficiency point at $2.04\text{ m}^3/\text{s}$ and $\Delta p_0 = 92\text{ Pa}$. The bench covers that range without modification: nozzle combinations from $0.16\text{ m}^3/\text{s}$ with $100 \le \Delta p_{\text{noz}} \le 650\text{ Pa}$, auxiliary-fan pressure up to $650\text{ Pa}$ and a transducer range of $0-250\text{ Pa}$ for $p_4$. The measured curve can therefore be compared point by point with the CFD, using the total fan pressure $p_f$ as the common quantity (the CFD $\Delta p_0$ also contains the swirl and the wake at the outlet). The uncertainty at these points is estimated in 5.7.3.
+---
+
+## 5.2 Relevant variables and equations
+
+| Quantity | Symbol | Unit | Obtained from | Equation |
+| :--- | :---: | :---: | :--- | :--- |
+| Barometric pressure, air temperature, relative humidity | $P_a$, $T_a$, $h$ | Pa, K, – | measured at the fan inlet | – |
+| Water-vapour pressure | $p_v$ | Pa | Buck [9] | $p_v = h\,p_{\text{sat}}$, $\;p_{\text{sat}} = 611.21\,e^{(18.678 - t_a/234.5)\,t_a/(257.14 + t_a)}$ (1) |
+| Moist-air density | $\rho_a$ | kg/m³ | ISO 5801 §12.9.2 | $\rho_a = P_a / (R_{\text{wet}}T_a)$, $\;R_{\text{wet}} = R_{\text{dry}}/(1 - 0.378\,p_v/P_a)$ (2) |
+| Dynamic viscosity | $\mu$ | Pa·s | ISO 5801 Eq. (27) | $\mu = (17.1 + 0.048\,t_a)\times 10^{-6}$ (3) |
+| **Volume flow rate** | $Q$ | m³/s | nozzle $\Delta p_{\text{noz}} = p_6 - p_8$, Annex A.4 | $Q = \dfrac{\varepsilon\sqrt{2\Delta p_{\text{noz}}\rho_{up}}}{\rho_a}\sum_i C_iA_i$, $\;\rho_{up} = \rho_a(1 + p_6/P_a)$ (4) |
+| **Fan static pressure** | $p_{fs}$ | Pa | chamber ring $p_4$ | $p_{fs} = p_4$ (5) |
+| Fan dynamic pressure | $p_{fd}$ | Pa | $Q$, $A_2$ | $p_{fd} = \tfrac{1}{2}\rho_a (Q/A_2)^2$ (6) |
+| **Fan pressure** | $p_f$ | Pa | – | $p_f = p_{fs} + p_{fd}$ (7) |
+| Angular velocity | $\omega$ | rad/s | measured $N$ | $\omega = 2\pi N/60$ (8) |
+| Shaft power (only with a torque meter) | $P_m$ | W | not measured | $P_m = M\omega$ (9) |
+| Specific energy | $Y$ | J/kg | – | $Y = p_f/\rho_a$ (10) |
+| **Overall (wire-to-air) efficiency** | $\eta_e$ | – | ISO 5801 §3.53 | $\eta_e = Q\,p_f/P_e$ (11) |
+| Static efficiency | $\eta_{es}$ | – | ISO 5801 §15.2.2 | $\eta_{es} = Q\,p_{fs}/P_e$ (12) |
+| Flow coefficient | $\varphi$ | – | D1 definition ($0.129$ at design) | $\varphi = Q/(\omega D^3)$ (13) |
+| Loading coefficient | $\psi$ | – | D1 definition ($0.0131$ at design) | $\psi = p_f/(\rho_a\omega^2D^2)$ (14) |
+
+Standard air (ISO 5801 Table 10): $20^\circ\text{C}$, $101\,325\text{ Pa}$, $40\%\text{ RH}$, $\rho = 1.200\text{ kg/m}^3$, $\mu = 18.06\times 10^{-6}\text{ Pa·s}$. The Release 1 symbols $\Delta p_s$ and $\Delta p_0$ correspond to $p_{fs}$ and $p_f$ here (see 5.1.2).
 
 ---
 
-### Table 1c. Synthetic indicators and dimensionless parameters
+## 5.3 Test bench design
 
-| Quantity | Symbol | Unit | Formula | Notes |
-| :--- | :---: | :---: | :---: | :--- |
-| **Specific mechanical energy** | $Y$ | $\text{J/kg}$ | $Y = \dfrac{\Delta p_0}{\rho}$ **(6)** | Total energy imparted per unit mass of fluid. |
-| **Mechanical (overall) efficiency** | $\eta$ | $-$ | $\eta = \dfrac{\Delta p_0 \cdot Q}{P_m} = \dfrac{\Delta p_0 \cdot Q}{M \cdot \omega}$ **(7)** | Static efficiency $\eta_s$ uses $\Delta p_s$ in the numerator. |
-| **Flow coefficient** | $\varphi$ | $-$ | $\varphi = \dfrac{c_x}{U}$ **(8)** | $c_x$ = axial velocity; $U$ = blade peripheral tip speed ($U = \omega \cdot D/2$). |
-| **Loading (pressure) coefficient** | $\psi$ | $-$ | $\psi = \dfrac{\Delta p_0}{\rho U^2}$ **(9)** | $U$ = blade peripheral tip speed (alternatively defined with $\frac{1}{2}\rho U^2$ in the denominator depending on convention). |
-
----
-
-## 5.3. Test Bench Architecture & Functional Zones
-
-The test facility consists of an airtight, rigid rectangular or cylindrical plenum divided into two primary chambers separated by a calibrated metering partition.
-
-[Ambient Air] ──► (1) Test Fan ──► [Chamber 1: Receiving] ──► (2) Settling Screens ──► (3) Multi-Nozzle Wall ──► [Chamber 2: Discharge] ──► (4) Booster Fan & Throttling Valve ──► [Exhaust]
-
-![Test_Layout](images/E05_3_Test_Bench_Layout.jpeg)
-
-
----
-
-## 5.4 Proposed Instrumentation for Measurement and Data Acquisition
-
-To determine the characteristic curve and efficiency of the wall-mounted axial fan in compliance with **ISO 5801 / ANSI/AMCA 210**, the test bench requires synchronous acquisition of thermodynamic, fluid-dynamic, and electro-mechanical parameters. Once steady-state operating conditions are reached for each throttling setting, analog and digital signals from the field sensors are routed through a centralized Data Acquisition (DAQ) system for real-time filtering, psychrometric compensation, and similarity normalization.
-
-### Measurement & DAQ Architecture
-
-```text
-+---------------------------------------------------------------------------------------------------+
-|                                   PHYSICAL TEST BENCH SENSORS                                     |
-+-------------------------+-------------------------+-----------------------+-----------------------+
-|  Ambient Conditions     |  Aerodynamic Pressures  |  Rotational Speed     |  Electrical Input     |
-|  (External Lab Space)   |  (Chamber 1 & Nozzle)   |  (Inlet Plane)        |  (Motor Supply)       |
-|  - Barometer (Pa)       |  - Piezometric Ring 1   |  - Optical Laser      |  - True-RMS Wattmeter |
-|  - Pt100 RTD (Ta)       |    (Static Rise Δps)    |    Tachometer (N)     |    / Power Analyzer   |
-|  - Hygrometer (φ)       |  - Nozzle Diff. Transd. |                       |    (Active Power Pe)  |
-|                         |    (Flow Rate Q, Δpnoz) |                       |                       |
-+------------+------------+------------+------------+-----------+-----------+-----------+-----------+
-             |                         |                        |                       |
-             | [RS-485 / 4-20 mA]      | [0-10 V / 4-20 mA]     | [TTL Pulse]           | [Modbus / Ethernet]
-             v                         v                        v                       v
-+---------------------------------------------------------------------------------------------------+
-|                        CENTRALIZED DATA ACQUISITION SYSTEM (DAQ)                                  |
-|  - Simultaneous 24-bit multi-channel sampling (fs ≥ 100 Hz) & hardware anti-aliasing filtering    |
-|  - Steady-state time-averaging window (Δt = 30–60 s; extended ≥ 60 s in the stall region)         |
-+-------------------------------------------------+-------------------------------------------------+
-                                                  |
-                                                  v
-+---------------------------------------------------------------------------------------------------+
-|                       POST-PROCESSING & DATA REDUCTION (Python / MATLAB)                          |
-|  1. Ambient moist air density ρa(Pa, Ta, φ) & dynamic viscosity μ(ta) computation (ρnoz ≈ ρa)     |
-|  2. Iterative ISO 5801 nozzle discharge coefficient (Ci) & volumetric flow rate (Q) solver        |
-|  3. Fan Affinity Laws normalization to rated speed (N0) and standard air density (ρ0 = 1.2 kg/m³) |
-|  4. Overall wire-to-air static efficiency evaluation: ηs = (Q0 · Δps,0) / Pe,0                     |
-+---------------------------------------------------------------------------------------------------+
-
+```mermaid
+flowchart LR
+  A["Ambient air<br/>pa, Ta, h"] --> F["Fan under test<br/>D = 630 mm"]
+  F --> C1["Chamber 1<br/>2.4 x 2.4 m<br/>ring p4 = p_fs"]
+  C1 --> S["Two settling<br/>screens"]
+  S --> N["Nozzle plate<br/>5 nozzles<br/>dp_noz = p6 - p8"]
+  N --> C2["Chamber 2<br/>ring p8"]
+  C2 --> B["Cell straightener,<br/>duct, auxiliary fan (VFD)"]
+  B --> E["Exhaust"]
 ```
 
-### Table 2. Instrumentation Selection, Specifications, and Technical Rationale (ISO 5801 Category A)
+![Figure 2.E - Test_Layout](images/E05_3_Test_Bench_Layout.jpeg)
+_Figure 2:_ Test bench layout.
 
-| Physical Parameter | Symbol | Proposed Instrument | Specifications & Technical Rationale (ISO 5801 & Test Rig Alignment) |
-| :--- | :---: | :--- | :--- |
-| **Barometric pressure** | $P_a$ | Digital piezoresistive absolute barometer | **Range:** $800 - 1100\text{ hPa}$; **Accuracy:** $\pm 0.3\text{ hPa}$ ($\pm 30\text{ Pa}$).<br>**Rationale:** Installed externally in the laboratory test environment to determine ambient air density ($\rho$) and provide the atmospheric reference baseline for gauge static pressure measurements. |
-| **Ambient air temperature** | $T_a$ ($t_a$) | 4-wire Class A Pt100 RTD probe | **Range:** $-10^\circ\text{C}$ to $+60^\circ\text{C}$; **Accuracy:** $\pm 0.15^\circ\text{C}$ (per IEC 60751).<br>**Rationale:** Placed externally near the fan intake plane (as shown in the test bench schematic) to evaluate moist air density ($\rho$) and dynamic viscosity ($\mu$). For low-power wall-mounted fans, motor heat dissipation into the airstream is negligible ($\rho_{\text{noz}} \approx \rho_a$). |
-| **Relative humidity** | $\phi$ | Capacitive thin-film polymer hygrometer | **Range:** $0 - 100\%\text{ RH}$; **Accuracy:** $\pm 1.5\%\text{ RH}$.<br>**Rationale:** Mounted alongside the external ambient temperature and pressure probes to compute partial water-vapor pressure and correct moist air density per ISO 5801. |
-| **Fan static pressure rise** | $\Delta p_s$ | Differential capacitive pressure transducer + Piezometric ring | **Range:** $0 - 1000\text{ Pa}$ (bidirectional); **Accuracy:** $\pm 0.25\%\text{ FS}$ ($\pm 2.5\text{ Pa}$).<br>**Rationale:** Connected to a 4-tap piezometric manifold (spaced at $90^\circ$ around **Chamber 1**, downstream of the settling screens at standardized ISO 5801 axial spacing) and referenced to ambient pressure ($P_a$) to obtain uniform gauge static pressure. |
-| **Nozzle differential pressure** | $\Delta p_{\text{noz}}$ | High-precision differential micro-manometer | **Range:** $0 - 2500\text{ Pa}$; **Accuracy:** $\pm 0.2\%\text{ FS}$.<br>**Rationale:** Measures the static pressure drop across the **multi-nozzle partition wall** between Chamber 1 and Chamber 2. High accuracy at low $\Delta p$ minimizes volumetric flow-rate uncertainty ($u_Q / Q \propto \frac{1}{2} u_{\Delta p} / \Delta p$). |
-| **Rotational speed** | $N$ | Non-contact optical laser tachometer | **Range:** $10 - 10\,000\text{ rpm}$; **Accuracy:** $\pm 0.05\% + 1\text{ digit}$ (TTL pulse output).<br>**Rationale:** Positioned at the inlet plane focusing on a reflective strip on the rotor hub without introducing mechanical drag. Essential to capture asynchronous motor slip in S&P HCFB/HCFT units and normalize operating points to $N_0$. |
-| **Electrical input power** | $P_e$ | True-RMS wattmeter / 3-phase & 1-phase power analyzer | **Bandwidth:** $\text{DC} - 100\text{ kHz}$; **Accuracy:** $\pm 0.1\%\text{ reading}$.<br>**Rationale:** Connected directly to the integrated motor supply (consistent with compact motor-impeller units where shaft decoupling is not feasible). Measures active power ($W$), $V$, $I$, and $\cos\varphi$ to compute overall *wire-to-air* static efficiency ($\eta_s = Q \cdot \Delta p_s / P_e$) per ISO 5801. |
-| **Signal conditioning & logging** | $-$ | Multi-channel simultaneous-sampling DAQ chassis | **Resolution:** 24-bit ADC; **Sampling rate:** $\ge 100\text{ Hz}$ per channel.<br>**Rationale:** Synchronous multi-channel acquisition eliminates phase lag between fluctuating pressures ($\Delta p_s, \Delta p_{\text{noz}}$) and speed ($N$), enabling extended time-averaging ($\ge 60\text{ s}$) when traversing the aerodynamic stall region.
+### 5.3.1 Zones, dimensions and ISO 5801 basis
 
-## 5.5 Application of ISO 5801:2019 to the Axial Fan
+| Zone | Function | Adopted dimension | ISO 5801 basis and check |
+| :--- | :--- | :--- | :--- |
+| **Inlet** | free intake; fan flush on the front wall with gasket | no obstruction within $1.5\,D_1 = 0.95\text{ m}$ axially and $2.5\,D_1 = 1.58\text{ m}$ across; draught $< 1\text{ m/s}$ | Annex I (tube axial fan), §6.9 |
+| **Chamber 1** | receives the swirling jet | $2.4 \times 2.4\text{ m}$, $A_4 = 5.76\text{ m}^2$, $A_4/A_2 = 18.5$; $J = 2.0\text{ m}$ | $A_4 \ge 16\,A_2 = 4.99\text{ m}^2$ (§9.5.2, Formula 16); $J \ge 2D_{h2} = 1.26\text{ m}$; $v_c = 0.82\text{ m/s}$ |
+| **Ring p4 (plane ④)** | measures $p_{fs}$ | 4 wall taps at $0.5\,J = 1.0\text{ m}$, **upstream** of the screens | Fig. 10; keeps the screen loss (a few Pa) out of $p_f$ |
+| **Settling screens** | homogenise the profile | 2 perforated screens $0.20\text{ m}$ apart, porosity $60\%$ and $50\%$ | §9.3.3 blow-through and §9.3.4 reverse-flow tests |
+| **Nozzle plate** ($x = 3.4\text{ m}$) | flow metering | 5 long-radius nozzles, symmetric, total throat area $0.1733\text{ m}^2$ | A.4.1–A.4.2: centres $\ge 1.5\,d$ from the wall and $\ge 3\,d$ apart; throat $0.6\,d$ |
+| **Chamber 2** | collects the jets; ring p8 | $L = 3.0\text{ m}$, $L/D_5 = 1.11 \ge 1.0$ | §9.5.3 |
+| **Cell straightener, duct, auxiliary fan** | sets the operating point (VFD, no damper) | $w = 0.075D = 47.3\text{ mm}$, $L = 0.45D = 283.5\text{ mm}$, $e \le 0.005D$; duct $\ge 2D$ | §10.3.2, §10.2.3, Fig. 17 |
 
-### 5.5.1 Test Rig Layout: Plenum Chamber Configuration
+| Nozzle | Ø [mm] | Throat area [m²] | Centre $(y,z)$ [m] |
+| :--- | ---: | ---: | :--- |
+| **N1a / N1b** | 250 | 0.04909 | (0.40, 1.20) / (2.00, 1.20) |
+| **N2a / N2b** | 200 | 0.03142 | (1.20, 0.50) / (1.20, 1.90) |
+| **N3** | 125 | 0.01227 | (1.20, 1.20) |
 
-In accordance with **ISO 5801:2019** (*Fans — Performance testing using standardized airways*), wall-mounted helicoidal fans designed to operate without inlet or outlet ductwork must be evaluated under **Installation Category A (Free Inlet, Free Outlet)**. For the selected unit—a **7-blade wall-mounted axial fan (S&P COMPACT HCFB/HCFT Series, nominal impeller diameter $D = 0.630\text{ m}$)**—a **discharge-side multi-nozzle plenum chamber** is adopted. This configuration replicates unobstructed atmospheric intake and discharge conditions while allowing controlled modulation of the system resistance across the full operating envelope, from shut-off ($Q = 0\text{ m}^3/\text{s}$) to free delivery ($\Delta p_s = 0\text{ Pa}$).
+![Nozzle plate](images/E5_nozzle_plate.jpeg)
 
-#### Specimen Reference Specifications & Scaling Baseline
-
-All geometric dimensions of the plenum chamber, flow-conditioning screens, and metering nozzles are scaled directly from the nominal rotor diameter ($D = 0.630\text{ m}$) and maximum rated throughput ($Q_{\max} = 17\,230\text{ m}^3/\text{h} = 4.786\text{ m}^3/\text{s}$) of the test specimen:
-
-| Reference Parameter | Symbol | Design Value | Sizing Impact on Test Rig |
-| :--- | :---: | :---: | :--- |
-| **Nominal impeller diameter** | $D$ | $0.630\text{ m}$ | Defines the equivalent chamber hydraulic diameter ($D_c$) and minimum axial spacing lengths. |
-| **Number of rotor blades** | $Z$ | $7$ | Governs the blade passing frequency ($BPF = \frac{N \cdot Z}{60} = 161\text{ Hz}$ at $1380\text{ rpm}$) for DAQ anti-aliasing filter cutoff selection. |
-| **Total unit mass** | $m_{\text{fan}}$ | $25\text{ kg}$ | Requires a reinforced front mounting bulkhead with elastomeric isolation gaskets to prevent structural vibration transmission. |
-| **Nominal electrical input power** | $P_{e,0}$ | $1573\text{ W}$ | Establishes the current/power range of the True-RMS analyzer and confirms negligible air heating ($\rho_{\text{noz}} \approx \rho_a$). |
-| **Maximum rotational speed** | $N_0$ | $1380\text{ rpm}$ | Corresponds to a blade tip peripheral speed $U = \frac{\pi D N_0}{60} = 45.52\text{ m/s}$ ($4$-pole asynchronous motor with slip). |
-| **Maximum volumetric flow rate** | $Q_{\max}$ | $4.786\text{ m}^3/\text{s}$ ($17\,230\text{ m}^3/\text{h}$) | Dictates the total open throat area required in the multi-nozzle bulkhead and the capacity of the auxiliary booster fan. |
+* **Nozzle use.** Sealing nozzles with airtight plugs keeps $100\text{ Pa} \le \Delta p_{\text{noz}} \le 650\text{ Pa}$ and $Re_d > 1.2\times 10^4$ (the lower limit reduces the uncertainty, the upper one is set by the auxiliary fan). At $Q_{\text{des}}$ all nozzles are open: throat velocity $27.3\text{ m/s}$, $\Delta p_{\text{noz}} = 456\text{ Pa}$. They may be used uncalibrated for $\Delta p < 10\text{ kPa}$ (A.4).
+* **Auxiliary fan.** Near free delivery chamber 1 is at about ambient pressure, so chamber 2 sits at about $-510\text{ Pa}$; with about $100\text{ Pa}$ for straightener, duct and exhaust, the auxiliary fan must deliver $5.0\text{ m}^3/\text{s}$ at $650\text{ Pa}$ ($3.3\text{ kW}$ air power, $7.5\text{ kW}$ motor with VFD). Without it, free delivery is unreachable. It must not surge during the test.
+* **Taps.** Four taps at the centres of the four sides of each rectangular section, bore $1.5-5\text{ mm}$, burr-free, equal tube lengths (§12.8.6–12.8.8).
 
 ---
 
-#### Standardized Plenum Geometry & Dimensional Layout
+## 5.4 Instrumentation and data acquisition
 
-Per **ISO 5801:2019** guidelines for chamber test benches, the cross-sectional area of the plenum ($A_c$) must be sufficiently large relative to the fan discharge area ($A_{\text{fan}} = \frac{\pi}{4} D^2 = 0.3117\text{ m}^2$) so that the mean axial velocity inside the settling zone remains below $2\text{ m/s}$ (rendering internal dynamic pressure negligible, $\frac{1}{2}\rho v_c^2 < 2.5\text{ Pa}$).
+```mermaid
+flowchart TB
+  subgraph SENS["Sensors"]
+    direction LR
+    S1["PTB110<br/>pa"] ~~~ S2["HMP110<br/>Ta, h"] ~~~ S3["Setra 264 (DP1)<br/>p4 = p_fs"] ~~~ S4["Setra 264 (DP2)<br/>dp_noz"] ~~~ S5["Fluke 930<br/>N"] ~~~ S6["WT333E<br/>Pe"]
+  end
+  SENS --> D["DAQ: 24-bit, simultaneous, fs >= 1 kHz,<br/>25 Hz low-pass on pressures, mean over >= 60 s"]
+  D --> R["Python reduction (notebook E04, reduce()):<br/>Eqs. 1-14, conversion to N0 and rho0 (Eqs. 15-18)"]
+  R --> U["Results with U (k = 2), Eq. 19"]
+```
 
-Adopting a square cross-section chamber with side width $W_c = 2.00\text{ m}$ (equivalent hydraulic diameter $D_c = 2.00\text{ m}$, cross-sectional area $A_c = 4.00\text{ m}^2$):
-* **Area Ratio Check:** $\dfrac{A_c}{A_{\text{fan}}} = \dfrac{4.00}{0.3117} = 12.83 \ge 10$ (satisfies ISO 5801 low-velocity plenum criterion).
-* **Maximum Plenum Velocity:** At $Q_{\max} = 4.786\text{ m}^3/\text{s}$, the mean chamber velocity is $v_c = \frac{4.786}{4.00} = 1.20\text{ m/s}$ (dynamic pressure $\approx 0.86\text{ Pa}$), ensuring that wall piezometric taps directly register true static pressure rise ($\Delta p_s$).
+### Table 2. Instrumentation (accuracies from the manufacturers' datasheets [13]–[17])
 
-![Test_Bench_Dimensions](images/E5_5_Test_Bench_Layout_Dimensions.jpeg)
+| Magnitude | Instrument | Range used | Accuracy (datasheet) | ISO 5801 requirement |
+| :--- | :--- | :--- | :--- | :--- |
+| **Barometric pressure** $p_a$ | Vaisala PTB110 | $900 - 1100\text{ hPa}$ (model range $500 - 1100\text{ hPa}$) | $\pm 0.3\text{ hPa}$ at $+15\dots+25^\circ\text{C}$ ($\pm 0.6\text{ hPa}$ at $0\dots40^\circ\text{C}$); stability $\pm 0.1\text{ hPa/yr}$ | §12.8.1: $\pm 200\text{ Pa}$ |
+| **Air temperature** $T_a$ | Vaisala HMP110 (Pt1000, analog output) | $0 - 40^\circ\text{C}$ | $\pm 0.2^\circ\text{C}$ | §12.6.2: $\pm 1^\circ\text{C}$ |
+| **Relative humidity** $h$ | Vaisala HMP110 | $0 - 90\%\text{ RH}$ | $\pm 1.5\%\text{ RH}$ at $0\dots40^\circ\text{C}$; stability $\pm 2\%\text{ RH}$ / 2 yr | – |
+| **Chamber pressure** $p_4$ ($= p_{fs}$) | Setra 264, option F (DP1) | $0-100$, $250$ or $500\text{ Pa}$ (smallest range $\ge 1.05\times$ reading) | $\pm 0.25\%\text{ FS}$ (non-linearity $0.22\%$, hysteresis $0.10\%$); thermal $0.033\%\text{ FS}/100^\circ\text{F}$; stability $0.5\%\text{ FS/yr}$ | §12.8.2: $\pm 1\%$ or $1.5\text{ Pa}$ |
+| **Nozzle pressure drop** $\Delta p_{\text{noz}}$ | Setra 264, option F (DP2) | $0-250$, $500$ or $1000\text{ Pa}$ (same rule) | same as DP1 | A.2: $\pm 1.4\%$ of reading |
+| **Rotational speed** $N$ | Fluke 930 optical tachometer (or fixed laser sensor of the same class with TTL output) | $1 - 99\,999\text{ rpm}$, sensing distance $\le 500\text{ mm}$ | $\pm (0.02\%\text{ rdg} + 1\text{ digit})$ | §12.3: $\pm 0.5\%$ |
+| **Electrical power** $P_e$ | Yokogawa WT333E, 3P3W, $600\text{ V} \times 5\text{ A}$ ($6\text{ kW}$ range) | measured at the VFD input (Annex F) | $\pm (0.1\%\text{ rdg} + 0.05\%\text{ range})$ at $45-66\text{ Hz}$ | §12.4: class 0.5, $\pm 2\%$ total |
 
-#### Zone-by-Zone Compliance Details (ISO 5801:2019)
+Placement: barometer and temperature/humidity probe at the inlet plane, shielded from radiation and from the intake stream; the tachometer off-axis on a tripod, aimed at a reflective marker on the hub (the $500\text{ mm}$ sensing distance must be reconciled with the intake clearance of 5.3.1). All instruments carry traceable certificates, renewed every 12 months (§12.1). Datasheet notes: the Setra accuracy is the RSS of non-linearity, hysteresis and repeatability at constant temperature; the PTB110 components are $\pm 2\sigma$ limits, which agrees with the ISO 5801 §17.6 reading of accuracies as $95\%$ values.
 
-1. **Inlet Boundary & Mounting Bulkhead ($x = 0$):**
-   * The square mounting plate of the $630\text{ mm}$ fan is bolted flush onto the exterior face of the rigid front wall using closed-cell neoprene sealing strips to guarantee zero air leakage.
-   * A clear hemispherical intake zone with a minimum radius of $2D = 1.26\text{ m}$ (and no walls or obstructions within $3D = 1.89\text{ m}$ axially upstream) is maintained in the laboratory so the bell-mouth inlet draws undisturbed quiescent air at atmospheric pressure ($P_a$).
-   * The optical laser tachometer ($N$) is mounted on a rigid tripod outside the intake stream (off-axis at $30^\circ$) aimed at a reflective marker on the rotor hub to avoid aerodynamic interference.
+---
 
-2. **Jet Expansion & Settling Screens Zone ($L_1 = 3.00\text{ m}$, $L_2 = 2.00\text{ m}$):**
-   * Downstream of the rotor discharge, an unobstructed expansion length ($L_1 = 1.5\,D_c = 3.00\text{ m}$) allows the high-momentum helicoidal jet ($v_{\text{jet}} \approx 15.4\text{ m/s}$ at $Q_{\max}$) to diffuse before encountering the flow straighteners.
-   * Three perforated steel settling screens (`S1`, `S2`, `S3`) spaced $0.20\text{ m}$ apart with open-area porosities of $60\%$, $55\%$, and $50\%$ eliminate residual swirl and homogenize the axial velocity profile.
-   * At distance $L_2 = 1.0\,D_c = 2.00\text{ m}$ downstream of `S3` (and $L_3 = 0.5\,D_c = 1.00\text{ m}$ upstream of the nozzle bulkhead), four flush wall pressure taps spaced at $90^\circ$ around the chamber perimeter are interconnected into a **piezometric ring** to measure $\Delta p_s$ relative to $P_a$.
+## 5.5 Test procedure and data reduction
 
-3. **Multi-Nozzle Metering Partition ($x = 6.00\text{ m}$):**
-   * An airtight intermediate partition houses an array of **five standardized ISO 5801 long-radius elliptical nozzles** (e.g., two $\varnothing 250\text{ mm}$, two $\varnothing 180\text{ mm}$, and one $\varnothing 125\text{ mm}$ nozzle).
-   * At $Q_{\max} = 4.786\text{ m}^3/\text{s}$, opening all five nozzles provides a combined throat area $A_{\text{total}} = 0.1613\text{ m}^2$, yielding a throat velocity of $v_{\text{noz}} \approx 29.7\text{ m/s}$ and a differential pressure $\Delta p_{\text{noz}} \approx 540\text{ Pa}$ (well within the $0 - 2500\text{ Pa}$ high-accuracy range of the micro-manometer).
-   * As the test progresses toward lower flow rates ($Q \rightarrow 0$), nozzles are sequentially sealed with airtight rubber plugs to keep $\Delta p_{\text{noz}} \ge 50\text{ Pa}$ and maintain throat Reynolds numbers $Re_d > 2 \times 10^4$, preserving low measurement uncertainty across the entire curve.
+### 5.5.1 Example test matrix
 
-4. **Discharge Plenum & Auxiliary Booster System ($L_4 = 3.00\text{ m}$):**
-   * Chamber 2 ($L_4 = 1.5\,D_c = 3.00\text{ m}$) collects the flow exiting the nozzles and houses the downstream piezometric ring for $\Delta p_{\text{noz}}$ measurement.
-   * To overcome the cumulative parasitic pressure drop of the three settling screens and metering nozzles ($\Delta p_{\text{loss}} \approx 650\text{ Pa}$ at $Q_{\max}$), a variable-frequency drive (VFD) **auxiliary booster fan** coupled with a motorized **conical throttling damper** is installed at the exhaust outlet.
-   * By simultaneously adjusting the booster fan VFD frequency and the throttling valve opening, the system precisely sets **10 to 12 steady-state operating points** spanning from true free delivery ($\Delta p_s = 0\text{ Pa}$ at $Q \approx 17\,230\text{ m}^3/\text{h}$) through the Best Efficiency Point (BEP) and aerodynamic stall region down to full shut-off ($Q = 0\text{ m}^3/\text{h}$).
+The 12 points below are a starting set; points are added where the curve changes shape (ISO 5801 §7.7), in particular near the stall region and the BEP.
 
-### 5.5.2 Performance Correction and Scaling (Similarity)
+| # | Target Q [m³/h] | Open nozzles | Expected Δp_noz [Pa] | DP2 range [Pa] |
+|---:|---:|---|---:|---|
+| 1 | 17 000 | N1a + N1b + N2a + N2b + N3 | 456 | 0–500 |
+| 2 | 15 300 | N1a + N1b + N2a + N2b + N3 | 370 | 0–500 |
+| 3 | 13 600 | N1a + N1b + N2a + N2b | 338 | 0–500 |
+| 4 | 11 900 | N1a + N1b + N2a + N3 | 334 | 0–500 |
+| 5 | 10 200 | N1a + N2a + N2b + N3 | 320 | 0–500 |
+| 6 | 8 500 | N1a + N1b | 355 | 0–500 |
+| 7 | 6 800 | N1a + N2a | 338 | 0–500 |
+| 8 | 5 100 | N1a + N3 | 328 | 0–500 |
+| 9 | 3 400 | N2a + N3 | 288 | 0–500 |
+| 10 | 2 040 | N2a | 201 | 0–250 |
+| 11 | 1 020 | N3 | 330 | 0–500 |
+| 12 | 0 (shut-off) | all plugged | – | – |
 
-Because the induction motor speed of the axial fan (S&P HCFB/HCFT Ø 630 mm, 4-pole asynchronous motor) varies slightly under load during testing due to electromagnetic slip ($\Delta N \approx 20\text{–}40\text{ rpm}$ between free delivery and shut-off), **ISO 5801:2019** requires all measured points to be rescaled to a constant nominal reference speed $N_0 = 1380\text{ rpm}$. 
+### 5.5.2 Data reduction
 
-By applying the turbomachinery affinity and similarity relations at a constant fluid density $\rho$, each experimental point is normalized as follows:
+```mermaid
+flowchart LR
+  M["Raw means<br/>pa, Ta, h, dp_noz, p4, N, Pe"] --> A["rho_a, mu<br/>Eqs. 1-3"]
+  A --> B["Q<br/>Eq. 4"]
+  B --> C["p_fs, p_fd, p_f<br/>Eqs. 5-7"]
+  C --> D["P_u, eta_e, eta_es, phi, psi<br/>Eqs. 10-14"]
+  D --> E["Conversion to N0, rho0<br/>Eqs. 15-18"]
+  E --> F["U (k = 2) of every result<br/>Eq. 19"]
+```
 
-$$Q_0 = Q \cdot \left( \frac{N_0}{N} \right) \quad \mathbf{(9)}$$
+The nozzle coefficient is $C_i = \alpha_i = 0.9986 - 7.006/\sqrt{Re_d} + 134.6/Re_d$ (Formula A.3, chamber case $\beta = 0$). Steps 1–5 are implemented in the function `reduce()` of `experimentation/E04_operating_point_estimation.ipynb` (a first-order expansibility factor is used there; the final data use Formula A.4).
 
-$$Y_0 = Y \cdot \left( \frac{N_0}{N} \right)^2 \quad \mathbf{(10a)}$$
+### 5.5.3 Performance correction (similarity, with density)
 
-$$\Delta p_{0,0} = \Delta p_0 \cdot \left( \frac{N_0}{N} \right)^2 \quad \mathbf{(10b)}$$
+The induction-motor speed changes slightly with load (slip) and the air density changes between days, so ISO 5801 (clauses 14 and 15.3) requires conversion to $N_0 = 1400\text{ rpm}$ **and** $\rho_0 = 1.2\text{ kg/m}^3$:
 
-$$\Delta p_{s,0} = \Delta p_s \cdot \left( \frac{N_0}{N} \right)^2 \quad \mathbf{(10c)}$$
+$$Q_C = Q\,\frac{N_0}{N} \;(15) \qquad p_{f,C} = p_f\,\frac{\rho_0}{\rho_a}\left(\frac{N_0}{N}\right)^2 \;(16) \qquad P_{e,C} = P_e\,\frac{\rho_0}{\rho_a}\left(\frac{N_0}{N}\right)^3 \;(17) \qquad \eta_C = \eta \;(18)$$
 
-$$P_{m,0} = P_m \cdot \left( \frac{N_0}{N} \right)^3 \quad \mathbf{(11)}$$
+($p_{fs,C}$ scales like $p_{f,C}$; the specific energy $Y$ scales with $(N_0/N)^2$ only.) A $3\%$ density deviation changes $p_f$ at the design point by $4\text{ Pa}$, about twice its uncertainty, so the density ratio is not optional. The conversion is limited to $|N/N_0 - 1| \le 5\%$ and $|\rho_a/\rho_0 - 1| \le 10\%$ (§14.1, §15.3.1; otherwise ISO 13348 [4]); the power conversion is approximate for a motor-integrated unit. The converted points give the curves $p_{f,C}$, $p_{fs,C}$, $P_{e,C}$, $\eta_e$ and $\eta_{es}$ against $Q_C$.
 
-$$\eta_{s,0} = \eta_s \quad \mathbf{(12)}$$
+---
 
-#### Analytical Justification & Constraints:
-* **Pressure and Specific Energy Relationship:** Equation **(10b)** directly follows from **(10a)** since specific mechanical energy is defined as $Y = \Delta p_0 / \rho$, and the air density $\rho$ is invariant under speed rescaling during the test run. For Installation Category A, the fan static pressure rise $\Delta p_{s,0}$ is scaled identically in **(10c)**.
-* **Power Scaling:** Equation **(11)** accounts for the cubic dependence of mechanical power absorbed by the impeller on the rotational speed ($P_m \propto N^3$). For motor-integrated commercial testing where electrical input power $P_e$ is monitored directly via the True-RMS wattmeter, $P_{e,0} = P_e \cdot (N_0 / N)^3$ is used to determine wire-to-air consumption.
-* **Efficiency Invariance:** Equation **(12)** states that overall efficiency is invariant under small speed corrections ($\pm 3\%$), assuming the Reynolds number shift does not alter the boundary layer transition on the 7 aerofoil blades.
+## 5.6 Errors identification
 
-Rescaled points are then utilized to construct the definitive performance curves of the axial fan at the reference speed $N_0 = 1380\text{ rpm}$:
-1. **Total pressure rise** $\Delta p_{0,0}$ (and static pressure rise $\Delta p_{s,0}$) versus volumetric flow rate $Q_0$.
-2. **Absorbed mechanical power** $P_{m,0}$ (or electrical input power $P_{e,0}$) versus volumetric flow rate $Q_0$.
-3. **Static and overall efficiency** $\eta_{s,0}$ (wire-to-air) versus volumetric flow rate $Q_0$.
+Following the course exercise E2 (*Your project*), the error of every device is taken from its technical documentation and used directly as its uncertainty $w$. As in E2, and as ISO 5801 §17.6 allows, the tolerances are read as $95\,\%$ values, so the propagated result is also a $95\,\%$ uncertainty ($k = 2$ equivalent).
 
+### Table 3. Errors of the measuring devices
 
-BIBLIO (temp)
+| Magnitude | Device | Error $w$ (technical documentation) | Value used |
+| :--- | :--- | :--- | ---: |
+| Barometric pressure $p_a$ | Vaisala PTB110 [13] | $\pm 0.3\text{ hPa}$ (+15…+25 °C) | $\pm 30\text{ Pa}$ |
+| Air temperature $T_a$ | Vaisala HMP110 [14] | $\pm 0.2\,^\circ\text{C}$ (0…40 °C) | $\pm 0.2\,^\circ\text{C}$ |
+| Relative humidity $h$ | Vaisala HMP110 [14] | $\pm 1.5\,\%\text{ RH}$ (0…90 %) | $\pm 0.015$ |
+| Chamber pressure $p_4 = p_{fs}$ | Setra 264, $0-100\text{ Pa}$ [15] | $\pm 0.25\,\%\text{ FS}$ (option F) | $\pm 0.25\text{ Pa}$ |
+| Nozzle pressure drop $\Delta p$ | Setra 264, $0-500\text{ Pa}$ [15] | $\pm 0.25\,\%\text{ FS}$ | $\pm 1.25\text{ Pa}$ |
+| Speed $N$ | Fluke 930 [16] | $\pm (0.02\,\%\text{ rdg} + 1\text{ digit})$ | $\pm 1.3\text{ rpm}$ |
+| Electrical power $P_e$ | Yokogawa WT333E, 6 kW range [17] | $\pm (0.1\,\%\text{ rdg} + 0.05\,\%\text{ range})$ | $\pm 4.3\text{ W}$ |
+| Nozzle coefficient $C$ | ISO 5801 A.4.5 [1] | $\pm 1.2\,\%$ | $\pm 1.2\,\%$ |
+| Nozzle throat area | ISO 5801 Table 12 [1] | $\pm 0.2\,\%$ | $\pm 0.2\,\%$ |
+| Fan outlet area $A_2$ | ISO 5801 Table 12 [1] | $\pm 0.5\,\%$ | $\pm 0.5\,\%$ |
+| Impeller diameter $D$ | tape / caliper | $\pm 0.25\,\%$ | $\pm 0.25\,\%$ |
 
-(Effect of Two- and Three-Dimensionally Designed Guide Vanes with Different Camber Length on Static Pressure Recovery of a Wall-Mounted Axial Fan) - https://www.mdpi.com/2227-9717/9/9/1595#Experimental_Validation_a5
+**Errors not included** (they can only be determined on a built bench; the bench of this project is a design). For each one, this is how it would be treated:
 
-(Diseño y construcción de un banco de pruebas de ventilador axial para los laboratorios de la Universidad Santo Tomás Seccional Tunja) - https://dialnet.unirioja.es/descarga/articulo/10104442.pdf
+| Error | How it would be determined |
+| :--- | :--- |
+| Chamber leakage | leakage test of Annex C; ISO 5801 §6.10 requires it to be negligible and it is never used as a correction |
+| Pressure-tap error | ring check, taps within $5\,\%$ of their mean (§9.3.2) |
+| Zero drift | zero of the transducers before and after each series (§12.8.4) |
+| Repeatability (Type A) | standard deviation of each averaging window ($\ge 60\text{ s}$) and of the three repeated points of 5.5.1 |
+| Calibration age | calibration certificate of each transducer, dated before the campaign |
 
-ISO 5801
+The impeller efficiency, also limited by ISO 5801 Table 13, requires the shaft torque, which is not measured; $\eta_e$ therefore has no ISO limit.
+
+---
+
+## 5.7 Propagation of uncertainties
+
+### 5.7.1 Method and operating point
+
+The first-order propagation of the GUM (JCGM 100 [6]) is applied to the data-reduction chain of Eqs. (1)–(14),
+
+$$u^2(y) = \sum_i \left( \frac{\partial y}{\partial x_i} \right)^2 w_i^2 \quad \mathbf{(19)}$$
+
+In the Python package `uncertainties` (as in E2) this is automatic: every measured magnitude is a `ufloat(value, w)` with $w$ from Table 3, and the result of the chain carries its uncertainty. Quantities used in several equations ($\rho_a$, $N$, $A_2$, $D$) are a single variable, so their correlations are included. Notebook: `experimentation/E04_operating_point_estimation.ipynb`.
+
+**Operating point close to the BEP (OP-A).** The ErP optimum of the SODECA HC-71-6T/H IE3 catalogue ($15\,863\text{ m}^3/\text{h}$, $100\text{ Pa}$ total, $704\text{ W}$, $\eta = 62.8\,\%$; reference fan $D = 710\text{ mm}$, $940\text{ rpm}$) is scaled to the project fan with the fan laws ($k_Q = 1.0405$, $k_p = 1.7465$, $k_P = 1.8172$) at the nominal laboratory air ($101\,000\text{ Pa}$, $20\,^\circ\text{C}$, $50\,\%\text{ RH}$, $\rho_a = 1.195\text{ kg/m}^3$). The catalogue curve is digitised from the manufacturer's figure (about $\pm 2\text{ Pa}$), so the operating point is a reference value, not a measurement.
+
+| Quantity | Value at OP-A |
+| :--- | ---: |
+| Flow rate $Q$ | $16\,506\text{ m}^3/\text{h}$ ($4.585\text{ m}^3/\text{s}$) |
+| Static pressure $p_{fs} = p_4$ | $44.3\text{ Pa}$ |
+| Electrical power $P_e$ | $1274\text{ W}$ |
+| Nozzles open / $\Delta p$ | all five, $430\text{ Pa}$ (range $0-500\text{ Pa}$); $p_4$ on the $0-100\text{ Pa}$ range |
+
+### 5.7.2 Results
+
+| Result | Value $\pm\,w$ | Relative [%] | ISO 5801 Table 13 limit [%] | |
+| :--- | ---: | ---: | ---: | :---: |
+| Air density $\rho_a$ [kg/m³] | $1.1950 \pm 0.0010$ | 0.08 | 0.4 | ✓ |
+| **Flow rate $Q$** [m³/h] | $16\,506 \pm 203$ | **1.23** | 2.0 | ✓ |
+| **Static pressure $p_{fs}$** [Pa] | $44.3 \pm 0.25$ | **0.56** | — | |
+| Dynamic pressure $p_{fd}$ [Pa] | $129.3 \pm 3.4$ | 2.65 | 4.0 | ✓ |
+| **Fan pressure $p_f$** [Pa] | $173.6 \pm 3.4$ | **1.98** | 1.4 | ✗ |
+| Electrical power $P_e$ [W] | $1274 \pm 4.3$ | 0.34 | — | |
+| Air power $P_u = Q\,p_f$ [W] | $796 \pm 25$ | 3.14 | 2.5 | ✗ |
+| **Efficiency $\eta_e = P_u/P_e$** [–] | $0.625 \pm 0.020$ | **3.16** | — | |
+| Static efficiency $\eta_{es}$ [–] | $0.160 \pm 0.002$ | 1.4 | — | |
+| Flow coefficient $\varphi$ [–] | $0.1251 \pm 0.0018$ | 1.4 | — | |
+| Pressure coefficient $\psi$ [–] | $0.0170 \pm 0.0003$ | 1.8 | — | |
+
+**Which device dominates** (`error_components`, share of the variance): the nozzle coefficient $C$ gives $96\,\%$ of the error of $Q$, $82\,\%$ of $p_f$ and $89\,\%$ of $\eta_e$; the outlet area $A_2$ gives a further $14\,\%$ of $p_f$. The instruments (Setra, Fluke, Yokogawa, Vaisala) together contribute less than $3\,\%$ of the error of $p_f$ and about $3\,\%$ of that of $\eta_e$.
+
+![Expected fan curve with uncertainty](images/E5_uncertainty_curve.png)
+_Figure 3:_ The same estimate repeated along the scaled catalogue curve (26 flow rates). Left: $p_f$ with its uncertainty band and $p_{fs}$ with error bars. Right: relative uncertainty against the ISO 5801 Table 13 limits (dashed). The $1.4\,\%$ limit on $p_f$ holds up to about $14\,600\text{ m}^3/\text{h}$ and the $2.5\,\%$ limit on $P_u$ up to about $14\,300\text{ m}^3/\text{h}$; $U(Q)$ stays at $1.2\,\%$ along the whole curve.
+
+### 5.7.3 The same estimate at the operating points of the 3D CFD
+
+The estimate of 5.7.2 is repeated at three points of the CFD curve of the project fan (Section 4.2): its best-efficiency point, free delivery and $p_2 = 100\text{ Pa}$. $Q$ and $p_{fs} = p_2$ are those of the CFD table; $p_f = p_{fs} + p_{fd}$ is recomputed with the bench definition (5.1.2), and the CFD mechanical power is used only as an illustrative value of $P_e$ (the motor efficiency is not known).
+
+| CFD point | Nozzles open ($\Delta p_{\text{noz}}$) | $Q$ [m³/h] | $p_{fs}$ [Pa] | $p_f$ [Pa] | $U(Q)$ [%] | $U(p_f)$ [%] | $U(P_u)$ [%] | $U(\eta_e)$ [%] |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| BEP ($p_2 = 50\text{ Pa}$) | N1a + N2a ($394\text{ Pa}$) | $7\,340$ | $50$ | $75.6$ | $1.23$ | $0.96$ ✓ | $2.11$ ✓ | $2.16$ |
+| Free delivery ($p_2 = 0$) | N1a + N2a + N2b ($381\text{ Pa}$) | $10\,030$ | $0$ | $47.7$ | $1.23$ | $2.70$ ✗ | $3.85$ ✗ | $3.88$ |
+| $p_2 = 100\text{ Pa}$ | N1a ($326\text{ Pa}$) | $4\,072$ | $100$ | $107.9$ | $1.23$ | $0.61$ ✓ | $1.53$ ✓ | $1.59$ |
+| *ISO 5801 Table 13 limit* | | | | | *2.0* | *1.4* | *2.5* | *—* |
+
+At the CFD best-efficiency point the bench meets every limit of Table 13, because only $34\,\%$ of $p_f$ is dynamic pressure (against $74\,\%$ at OP-A). At free delivery $p_{fs} = 0$ and all of $p_f$ is dynamic pressure, so the limits on $p_f$ and $P_u$ are not met, as at OP-A. The relative uncertainty of $Q$ is the same at the three points ($1.23\,\%$, dominated by the nozzle coefficient). The result confirms that the bench is adequate for the project fan around its best-efficiency point.
+
+### 5.7.4 Conclusions
+
+1. **Flow, static pressure and power** are measured within the ISO 5801 limits: $Q \pm 1.2\,\%$ (limit $2.0\,\%$), $p_{fs} \pm 0.25\text{ Pa}$, $P_e \pm 0.3\,\%$.
+2. **Fan pressure and air power near the BEP do not meet Table 13** ($1.98\,\%$ against $1.4\,\%$; $3.14\,\%$ against $2.5\,\%$). The cause is structural: $74\,\%$ of $p_f$ is dynamic pressure $p_{fd} \propto Q^2/A_2^2$, so the relative error of $Q$ and $A_2$ is doubled. At part load, below about $14\,000\text{ m}^3/\text{h}$, the limits are met, and so they are at the best-efficiency point of the CFD curve (5.7.3).
+3. **Efficiency:** $\eta_e = 0.625 \pm 0.020$ ($\pm 3.2\,\%$), dominated by $P_u = Q\,p_f$. The electrical power contributes less than $0.5\,\%$.
+4. **What would improve it:** the instruments are not the limit; the nozzle coefficient and the outlet area are. With a calibrated nozzle plate ($C \pm 0.3\,\%$) and $A_2$ measured to $\pm 0.2\,\%$, the notebook gives $Q \pm 0.39\,\%$, $p_f \pm 0.67\,\%$, $P_u \pm 1.0\,\%$ and $\eta_e \pm 1.1\,\%$, inside every limit.
+5. **Scope:** this is a pre-test estimate with datasheet and standard values only (ISO 5801 §17 recommends it before testing; the post-test analysis, with the measured repeatability and the calibration certificates, requires the built bench). The errors of the second table of 5.6 would be added then.
+
+---
+
+## 5.8 User's Guide
+
+```mermaid
+flowchart LR
+  P["1 Safety and<br/>commissioning"] --> Q["2 Preparation<br/>and zeroing"] --> R["3 Warm-up"] --> S["4 12 points,<br/>free delivery to shut-off"] --> T["5 Checks and<br/>repeat 3 points"] --> U["6 Zero check,<br/>data reduction"] --> V["7 Shutdown"]
+```
+
+### 5.8.1 Safety
+
+* Two people present; nobody enters a chamber while any fan is energised (doors locked, lock-out/tag-out); emergency stop of both fans within reach.
+* Guards installed, inlet clear, hearing protection when a fan runs; specimen ($\le 40\text{ kg}$) lifted with a hoist.
+* Chamber designed for $\pm 1000\text{ Pa}$ (about $500\text{ Pa}$ expected at shut-off); stop if the walls vibrate or joints open; keep stall and shut-off points as short as the averaging window allows and watch motor current and winding temperature.
+
+### 5.8.2 Commissioning (once, and after any modification)
+
+| Check | Procedure | Acceptance |
+| :--- | :--- | :--- |
+| **Leakage** | ISO 5801 Annex C (chambers and nozzle plate) | $\le 0.5\%$ of maximum flow; never corrected for |
+| **Ring check** | each tap of p4 and p6 separately at near-maximum flow (§9.3.2, §12.8.10) | each within $5\%$ of the mean; otherwise 8 taps |
+| **Screens, blow-through** | velocity traverse, all nozzles open (§9.3.3) | $< 2\text{ m/s}$ or $\le 125\%$ of the mean |
+| **Reverse flow** | varying openings at the chamber entrance (§9.3.4) | pressure downstream of the screens lower than at plane ④ |
+| **Nozzles** | four diameters at $45^\circ$ (A.4.2) | within $\pm 0.002\,d$ of the mean; throat $0.6\,d$; burr-free |
+| **Calibration** | certificates of all instruments (Table 2) | issued less than 12 months ago |
+
+### 5.8.3 Test procedure
+
+1. **Prepare:** record date, operator, specimen, configuration A-01; mount the specimen flush with its gasket; check free rotation and direction; fix the reflective marker and align the tachometer.
+2. **Connect:** motor through the power analyzer; DP1 between ring p4 and ambient, DP2 between p6 and p8, equal tube lengths; barometer and T/RH probe at the inlet plane; choose each transducer range as the smallest with full scale $\ge 1.05\times$ the reading.
+3. **Zero** all transducers with the fans stopped and record the zeros; start the DAQ and check the channels.
+4. **Warm up** at the highest flow until the input power changes by less than $1\%$ in $10\text{ min}$.
+5. **For each point (1 to 12):** open the listed nozzles and plug the others; set the VFD until $\Delta p_{\text{noz}}$ is within $\pm 5\%$ of the target (shut-off: all plugged, auxiliary fan off); wait for steady state (drift of $\Delta p_{\text{noz}}$ and $p_4$ below $0.5\%$ in $30\text{ s}$); acquire $\ge 60\text{ s}$ ($120\text{ s}$ near stall); save raw signals, means, standard deviations and $p_a$, $T_a$, $h$.
+6. **Return** from point 12 to 1 repeating at least three points to check repeatability and hysteresis.
+7. **Check the zeros** without disturbing the transducers (§12.8.4); if a zero moved by more than $0.3\text{ Pa}$, correct it and repeat the last three points.
+
+### 5.8.4 Validity checks for each point
+
+| Check | Criterion |
+| :--- | :--- |
+| **Nozzle $\Delta p$** | $100 \le \Delta p_{\text{noz}} \le 650\text{ Pa}$; $Re_d > 1.2\times 10^4$ |
+| **Speed and density** | $\lvert N/N_0 - 1\rvert \le 5\%$; $\lvert \rho_a/\rho_0 - 1\rvert \le 10\%$ |
+| **Ambient stability** | $p_a$, $T_a$, $h$ within $\pm 0.2\%$, $\pm 0.3\text{ K}$, $\pm 2\%\text{ RH}$ during the series |
+| **Repeatability, continuity** | repeated points agree within the uncertainty of 5.7; $Q$ versus $p_f$ continuous across nozzle changes |
+| **Screen loss** | $p_4 - p_6$ only a few Pa |
+
+### 5.8.5 Data processing, shutdown and troubleshooting
+
+* **Record sheet** (one row per point): # | nozzles | $p_a$ [Pa] | $T_a$ [°C] | $h$ [%] | $\Delta p_{\text{noz}}$ [Pa] | $p_4$ [Pa] | $N$ [rpm] | $P_e$ [W] | time [s] | remarks.
+* **Reduction:** Eqs. (1)–(18) with `reduce()` of the notebook; convert to $N_0$, $\rho_0$; $U$ ($k = 2$) with the measured Type A values; plot $p_{f,C}$ and $p_{fs,C}$ against $Q_C$ with $\pm U$ bars together with the D1 point and the CFD values, and $P_{e,C}$, $\eta_e$, $\eta_{es}$. The report states category and configuration (A-01), specimen, ancillaries, ambient and reference conditions and uncertainties (§6.11).
+* **Shutdown:** stop the auxiliary fan first, then the specimen; wait for rotation to stop; store the plugs; commit the data and raw signals to the repository; recalibrate annually.
+
+| Symptom | Probable cause | Action |
+| :--- | :--- | :--- |
+| Ring p4 taps differ by more than $5\%$ | blocked or leaking tube, burr | clean or replace the tube, redo the ring check |
+| $\Delta p_{\text{noz}}$ does not follow the VFD | leaking plug, wrong nozzles open | check plugs and combination |
+| Oscillating pressures | auxiliary fan surge or specimen stall | change the VFD frequency, extend the averaging |
+| Power drifts upwards | motor not warmed up | extend the warm-up |
+| Points do not repeat, curve jumps at a nozzle change | ambient changes, zero drift, leaking plug | zero check, ambient log, repeat the leakage test |
+
+---
+
+## 5.9 Limitations and open items
+
+1. The uncertainty is an *a priori* (pre-test) estimate with datasheet and ISO 5801 values; the bench is a design and has not been built. Leakage, tap error, zero drift, repeatability and calibration age are not included; 5.6 states how each would be determined. The post-test analysis required by ISO 5801 §17 is outside the scope of this project.
+2. The operating points come from the digitised catalogue curve scaled with the fan laws; power away from the BEP is illustrative.
+3. Shaft torque is not measured, so the impeller-efficiency limit of Table 13 cannot be checked; $\eta_e$ is wire-to-air and includes the drive (power at the VFD input, Annex F).
+4. To be confirmed: the outlet-area definition for an axial fan (ISO 13349; with the hub deducted, $p_{fd}$ at the design flow would be $195\text{ Pa}$ instead of $138\text{ Pa}$), the exact expansibility factor (A.4), the leakage acceptance level (§6.10) and conversions outside $\pm 5\%$ speed and $\pm 10\%$ density (ISO 13348).
+5. ISO 5801 §9.5.1 note 2 allows the chamber pressure tap "for fans with uniform flow without swirl". The project fan has small swirl (swirl dynamic pressure $6\text{ Pa}$ in D1, not credited to the fan, Annex G): the supervisor should confirm it, otherwise a category B test with an outlet duct simulation of $2-4\,D_{h2}$ (Annex G) is the alternative.
+6. The bench is for stationary points; unsteady behaviour (stall, $BPF = 233\text{ Hz}$) is out of scope. The pressure definitions and the free-delivery design point must be agreed with the Design module (5.1.2).
+
+---
+
+## Bibliography
+
+1. UNE-EN ISO 5801:2019, *Ventiladores. Ensayos aerodinámicos con circuitos normalizados* (Spanish adoption of ISO 5801:2017, *Fans — Performance testing using standardized airways*, 3rd ed., Geneva, 2017; Amendment 1:2025 also exists).
+2. ISO 13349, *Fans — Vocabulary and definitions of categories*.
+3. ISO 5168, *Measurement of fluid flow — Procedures for the evaluation of uncertainties*.
+4. ISO 13348, *Industrial fans — Tolerances, methods of conversion and technical data presentation*.
+5. ANSI/AMCA 210-16 (ANSI/ASHRAE 51-16), *Laboratory Methods of Testing Fans for Aerodynamic Performance Rating*.
+6. JCGM 100:2008, *Evaluation of measurement data — Guide to the expression of uncertainty in measurement (GUM)*.
+7. JCGM 101:2008, *Evaluation of measurement data — Supplement 1 to the GUM — Propagation of distributions using a Monte Carlo method*.
+8. IEC 60751, *Industrial platinum resistance thermometers and platinum temperature sensors*.
+9. Buck, A. L., "New equations for computing vapor pressure and enhancement factor", *Journal of Applied Meteorology*, 20(12), 1527–1532, 1981.
+10. "Effect of Two- and Three-Dimensionally Designed Guide Vanes with Different Camber Length on Static Pressure Recovery of a Wall-Mounted Axial Fan", *Processes*, 9(9), 1595, 2021. https://www.mdpi.com/2227-9717/9/9/1595
+11. "Diseño y construcción de un banco de pruebas de ventilador axial para los laboratorios de la Universidad Santo Tomás Seccional Tunja", Dialnet. https://dialnet.unirioja.es/descarga/articulo/10104442.pdf
+12. Manufacturer data sheets: Soler & Palau HCFB/4-630/H; Sodeca HC-71-6T/H IE3 (https://d7rh5s3nxmpy4.cloudfront.net/CMP2671/files/1/SE07_HC_2019ES.pdf); Systemair AW 630D4-2.
+13. Vaisala, *BAROCAP Barometer PTB110 — Datasheet B210681EN-E*, 2018.
+14. Vaisala, *HMP110 Humidity and Temperature Probe — Datasheet B210852EN-R*, 2024.
+15. Setra Systems, *Model 264 Low Differential Pressure Transducer — Datasheet SSP 264 Rev. M*.
+16. Fluke, *930 Non-Contact Tachometer — Technical data*.
+17. Yokogawa, *WT300E Series Digital Power Meters (WT310E/WT332E/WT333E) — Datasheet* (accuracy $\pm (0.1\%$ rdg $+ 0.05\%$ range), $45-66$ Hz). The file supplied with the project is the CT series current-sensor bulletin, which does not contain this specification.
+18. Lebigot, E. O., *uncertainties: a Python package for calculations with uncertainties*, v3.x. https://pythonhosted.org/uncertainties/
+19. Course notebooks E1 *Measurement of magnitudes*, E2 *Uncertainty management* and E3 *ISO 5801:2019*, Advanced Fluid Dynamics Design.
+20. `experimentation/E04_operating_point_estimation.ipynb` (this project): data-reduction chain, error list and uncertainty at OP-A and along the curve for sections 5.6–5.7.
+21. `experimentation/E04_errors_identification_and_propagation.ipynb` (this project, optional extended analysis): full budget with Type A/B sources, sensitivity cases and Monte Carlo check.
